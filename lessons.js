@@ -3063,6 +3063,6 @@ window.LESSONS["act/plane-geometry-and-trigonometry"] = {
 };
 
 window.LESSONS["6th-grade/ratios-and-rates"].video = {
-  youtubeId: "PASTE_THE_VIDEO_ID_HERE",
+  youtubeId: "https://youtu.be/6jH0vwHNQh0",
   title: "Ratios and Rates lecture"
 };
