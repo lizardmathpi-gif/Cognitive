@@ -3066,3 +3066,8 @@ window.LESSONS["6th-grade/ratios-and-rates"].video = {
   youtubeId: "6jH0vwHNQh0", 
   title: "Ratios and Rates lecture" 
 };
+
+window.LESSONS["6th-grade/dividing-fractions-and-decimals"].video = { 
+  youtubeId: "Insert here", 
+  title: "Dividing fractions and decimals" 
+};
