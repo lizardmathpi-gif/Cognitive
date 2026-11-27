@@ -83,6 +83,12 @@ window.LESSONS = {
         options: ["Store A, at $0.50 each", "Store B, at $0.60 each", "They cost the same", "There's no way to tell"],
         answer: 0,
         explanation: "Store A costs $3 ÷ 6 = $0.50 per box. Store B costs $6 ÷ 10 = $0.60 per box. Lower is better."
+      },
+      {
+        id: "6th-grade/ratios-and-rates/7",
+        question: "What is one plus one?",
+        answer: 2,
+        explanation: "1 + 1 = 2"
       }
     ]
   }
