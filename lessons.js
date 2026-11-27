@@ -3062,7 +3062,7 @@ window.LESSONS["act/plane-geometry-and-trigonometry"] = {
   ]
 };
 
-window.LESSONS["6th-grade/ratios-and-rates"].video = {
-  youtubeId: "6jH0vwHNQh0",
-  title: "Ratios and Rates lecture"
+window.LESSONS["6th-grade/ratios-and-rates"].video = { 
+  youtubeId: "6jH0vwHNQh0", 
+  title: "Ratios and Rates lecture" 
 };
