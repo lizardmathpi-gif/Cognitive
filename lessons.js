@@ -87,6 +87,7 @@ window.LESSONS = {
       {
         id: "6th-grade/ratios-and-rates/7",
         question: "What is one plus one?",
+        options: ["0", "1", "2", "3"],
         answer: 2,
         explanation: "1 + 1 = 2"
       }
