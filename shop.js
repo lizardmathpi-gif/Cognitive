@@ -1,3 +1,4 @@
+
 // The Shop page: tabs, item cards, buying, equipping, and options like the tassel color.
 (function () {
   const store = window.CognitiveStore;
@@ -7,11 +8,11 @@
 
   if (!store || !grid || !tabs) return;
 
-  let state = store.load();
+  let state;
   let activeSlot = store.SLOTS[0].id;
 
   function say(text) {
-    message.textContent = text;
+    if (message) message.textContent = text;
   }
 
   function renderTabs() {
@@ -88,7 +89,9 @@
       button.textContent = "Turn all off";
       button.classList.add("secondary");
       button.addEventListener("click", function () {
-        wearing.forEach(function (id) { store.unequip(state, id); });
+        wearing.forEach(function (id) {
+          store.unequip(state, id);
+        });
         say("All " + slot.label.toLowerCase() + " turned off.");
         render();
       });
@@ -100,7 +103,9 @@
 
   function renderItems() {
     grid.innerHTML = "";
-    const slot = store.SLOTS.find(function (s) { return s.id === activeSlot; });
+    const slot = store.SLOTS.find(function (s) {
+      return s.id === activeSlot;
+    });
     const multi = Boolean(slot && slot.multi);
 
     if (multi) {
@@ -121,7 +126,7 @@
       store.renderPreview(swatch, item, state);
       card.appendChild(swatch);
 
-            if (item.rarity) {
+      if (item.rarity) {
         const badge = document.createElement("span");
         badge.className = "rarity-badge " + item.rarity;
         badge.textContent = item.rarity === "god" ? "God tier" : item.rarity;
@@ -166,17 +171,21 @@
         });
       } else {
         button.textContent = item.price.toLocaleString() + " gems";
+
         if (state.points < item.price) {
           button.classList.add("cant-afford");
         }
+
         button.addEventListener("click", function () {
           const result = store.buy(state, item.id);
+
           if (result.ok) {
             store.equip(state, item.id);
             say("You bought and equipped " + item.name + ".");
           } else {
             say(result.message);
           }
+
           render();
         });
       }
@@ -192,5 +201,20 @@
     store.applyToPage(state);
   }
 
-  render();
+  // Wait until Supabase has identified the current account and loaded its data.
+  function initializeShop() {
+    state = store.load();
+    render();
+  }
+
+  if (window.Auth && window.Auth.ready) {
+    window.Auth.ready
+      .then(initializeShop)
+      .catch(function (error) {
+        console.error("Could not initialize the shop:", error);
+        say("The shop could not load your account data. Please refresh.");
+      });
+  } else {
+    initializeShop();
+  }
 })();
