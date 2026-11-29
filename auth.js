@@ -480,7 +480,6 @@
   // ---------- Public API ----------
 
   window.Auth = {
-    saveData: saveData,
     ready: ready,
     current: current,
     currentId: currentId,
