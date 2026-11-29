@@ -26,6 +26,7 @@ body:has(.admin-page) {
    SIDEBAR
 ========================================= */
 
+
 .admin-sidebar {
   position: sticky;
   top: 0;
@@ -37,7 +38,7 @@ body:has(.admin-page) {
   overflow: hidden;
   background: #191919;
   border-right: 1px solid #383838;
-  transition: width 180ms ease;
+  transition: width 220ms ease;
   z-index: 10;
 }
 
