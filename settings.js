@@ -70,12 +70,30 @@
   // ----- Your data -----
   document.querySelector("#export-button").addEventListener("click", function () {
     const data = {};
-    DATA_NAMES.forEach(function (name) {
-      try {
-        const value = localStorage.getItem(auth.key(name));
-        if (value !== null) data[name] = value;
-      } catch (error) {}
-    });
+    const operations = DATA_NAMES.map(function (name) {
+  const value = parsed.data[name];
+
+  if (typeof value === "string") {
+    return auth.saveData(name, JSON.parse(value));
+  }
+
+  return auth.deleteData(name);
+});
+
+Promise.all(operations).then(function (results) {
+  if (results.some(function (success) { return !success; })) {
+    say("Some data could not be restored. Check your connection and try again.");
+    return;
+  }
+
+  say("Backup restored. Reloading...");
+  window.setTimeout(function () {
+    window.location.reload();
+  }, 600);
+}).catch(function (error) {
+  console.error("Backup restoration failed:", error);
+  say("Backup restoration failed.");
+});
 
     const backup = {
       app: "cognitive",
