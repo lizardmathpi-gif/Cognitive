@@ -1,6 +1,10 @@
 // Shared shop data and saved state. Load on every page that shows the avatar or gems.
 (function () {
-  const KEY = window.Auth ? window.Auth.key("cognitiveShop") : "cognitiveShop";
+  function storageKey() {
+  return window.Auth
+    ? window.Auth.key("cognitiveShop")
+    : "cognitiveShop";
+}
 
   // "multi" categories let you wear several items at once.
   const SLOTS = [
@@ -393,7 +397,7 @@
   function load() {
     const base = defaultState();
     try {
-      const raw = localStorage.getItem(KEY);
+      const raw = localStorage.getItem(storageKey());
       if (!raw) return base;
       const saved = JSON.parse(raw);
 
@@ -446,7 +450,7 @@
   }
 
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    localStorage.setItem(storageKey(), JSON.stringify(state));
   } catch (error) {}
 }
 
@@ -548,7 +552,7 @@
 
   // If gems were earned since this tab last showed a character, celebrate once.
   function checkForNewPoints(state) {
-    const seenKey = "seen:" + KEY;
+    const seenKey = "seen:" + storageKey();
     try {
       const seen = sessionStorage.getItem(seenKey);
       if (seen !== null && state.totalEarned > Number(seen)) {
