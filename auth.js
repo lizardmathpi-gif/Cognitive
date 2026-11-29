@@ -271,24 +271,6 @@ function findOldData(name) {
   // Each account starts with its own default data.
   return null;
 }
-
-
- 
-function findOldData(name) {
-  const oldIds = findOldAccountIds();
-
-  for (const oldId of oldIds) {
-    const oldValue = read("acct:" + oldId + ":" + name, null);
-
-    if (oldValue !== null) {
-      return oldValue;
-    }
-  }
-
-  // Do not copy shared legacy data into new accounts.
-  return null;
-}
-
   async function initializeStudentData() {
     const result = await supabase
       .from("student_data")
