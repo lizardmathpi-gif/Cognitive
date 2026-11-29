@@ -146,9 +146,28 @@
     throw new Error("Student accounts must be created through Supabase.");
   }
 
-  function adminSignIn() {
+  async function adminSignIn() {
+  const { data: { user }, error: authError } =
+    await supabase.auth.getUser();
+
+  if (authError || !user) {
+    console.error("No authenticated user found.");
     return false;
   }
+
+  const { data: profile, error: profileError } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .single();
+
+  if (profileError || !profile) {
+    console.error("Could not verify administrator role:", profileError);
+    return false;
+  }
+
+  return profile.role === "admin";
+}
 
   // Update the display name in the local profile immediately.
   // Then save it to Supabase.
