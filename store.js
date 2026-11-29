@@ -440,12 +440,15 @@
   }
 
   function save(state) {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(state));
-    } catch (error) {
-      // Storage may be blocked; the page still works, it just can't remember.
-    }
+  if (window.Auth) {
+    window.Auth.saveData("cognitiveShop", state);
+    return;
   }
+
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  } catch (error) {}
+}
 
   // ----- Actions -----
   function addPoints(state, amount) {
