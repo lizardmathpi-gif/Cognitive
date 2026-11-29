@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,7 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Log in | Cognitive</title>
   <link rel="stylesheet" href="style.css">
-  <script src="auth.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
 </head>
 <body class="login-page">
 
@@ -20,22 +23,54 @@
     <h1>Cognitive</h1>
     <p class="login-sub">Practice math, earn gems, and style your character.</p>
 
-    <button type="button" id="login-button" class="login-button">Log in</button>
-    <p class="note">For now, logging in creates a new account on this device.</p>
+    <form id="auth-form">
+      <input
+        type="text"
+        id="username"
+        class="admin-input"
+        placeholder="Username"
+        autocomplete="username"
+        minlength="3"
+        maxlength="24"
+        required
+      >
 
-    <section class="login-section" id="existing" hidden>
-      <h2>Continue as</h2>
-      <div class="existing-list" id="existing-list"></div>
+      <input
+        type="password"
+        id="password"
+        class="admin-input"
+        placeholder="Password"
+        autocomplete="current-password"
+        minlength="8"
+        required
+      >
+
+      <input
+        type="text"
+        id="display-name"
+        class="admin-input"
+        placeholder="Display name (optional)"
+        maxlength="40"
+        hidden
+      >
+
+      <button type="submit" id="submit-button" class="login-button">
+        Log in
+      </button>
+    </form>
+
+    <p class="note" id="auth-message" role="status"></p>
+
+    <button type="button" id="toggle-mode" class="login-button small">
+      Need an account? Sign up
+    </button>
+
+    <section class="login-section">
+      <details>
+        <summary>Admin</summary>
+        <p class="note">Administrator sign-in will be configured separately.</p>
+      </details>
     </section>
-
-    <details class="login-section">
-      <summary>Admin</summary>
-      <div class="admin-row">
-        <input type="password" id="admin-pass" class="admin-input" placeholder="Admin passcode" aria-label="Admin passcode">
-        <button type="button" id="admin-button" class="login-button small">Sign in</button>
-      </div>
-      <p class="note" id="admin-message" role="status"></p>
-    </details>
   </section>
 
   <script src="login.js"></script>
