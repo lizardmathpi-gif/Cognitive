@@ -27,13 +27,15 @@
   }
 
   function save(data) {
-    try {
-      localStorage.setItem(storageKey(), JSON.stringify(data));
-    } catch (error) {
-      // Storage may be blocked; the page still works for this visit.
-    }
+  if (window.Auth) {
+    window.Auth.saveData("cognitiveActivity", data);
+    return;
   }
 
+  try {
+    localStorage.setItem(storageKey(), JSON.stringify(data));
+  } catch (error) {}
+}
   function isSolved(problemId) {
     return load().solved.indexOf(problemId) !== -1;
   }
