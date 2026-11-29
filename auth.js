@@ -198,7 +198,42 @@
       console.error("Cannot save student data:", name);
       return Promise.resolve(false);
     }
+function deleteData(name) {
+  if (!account || !DATA_NAMES.includes(name)) {
+    console.error("Cannot delete student data:", name);
+    return Promise.resolve(false);
+  }
 
+  delete cloudData[name];
+
+  try {
+    localStorage.removeItem(key(name));
+  } catch (error) {
+    console.warn("Could not remove local data:", error);
+  }
+
+  saveQueue = saveQueue.then(async function () {
+    const result = await supabase
+      .from("student_data")
+      .upsert(
+        {
+          user_id: account.id,
+          data: cloudData,
+          updated_at: new Date().toISOString()
+        },
+        { onConflict: "user_id" }
+      );
+
+    if (result.error) {
+      console.error("Cloud data deletion failed:", result.error);
+      return false;
+    }
+
+    return true;
+  });
+
+  return saveQueue;
+}
     cloudData[name] = value;
     write(key(name), value);
 
@@ -442,6 +477,7 @@
   // ---------- Public API ----------
 
   window.Auth = {
+    saveData: saveData,
     ready: ready,
     current: current,
     currentId: currentId,
