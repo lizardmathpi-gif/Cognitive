@@ -70,9 +70,12 @@
     await window.Auth.ready;
 
     // Stop if authentication failed or no account is available.
-    if (!window.Auth.current()) return;
+if (!window.Auth.current()) return;
 
-    const scripts = pageScripts[page];
+// Display the authenticated student's account information.
+window.Auth.renderAccountBox();
+
+const scripts = pageScripts[page];
 
     if (!scripts) {
       throw new Error("No script configuration found for " + page);
