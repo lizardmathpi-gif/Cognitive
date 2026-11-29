@@ -57,12 +57,15 @@
   let pickedColor = data.settings.eventColor;
 
   function save() {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(data));
-    } catch (error) {
-      // Storage may be blocked; the calendar still works for this visit.
-    }
+  if (window.Auth) {
+    window.Auth.saveData("cognitiveCalendar", data);
+    return;
   }
+
+  try {
+    localStorage.setItem(KEY, JSON.stringify(data));
+  } catch (error) {}
+}
 
   // ----- Small helpers -----
   function el(tag, className, text) {
