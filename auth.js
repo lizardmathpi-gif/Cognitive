@@ -265,34 +265,13 @@
 
   // ---------- Old data migration ----------
 
-  function findOldAccountIds() {
-    const ids = [];
+ 
+function findOldData(name) {
+  // Automatic migration is disabled during testing.
+  // Each account starts with its own default data.
+  return null;
+}
 
-    try {
-      const currentOldId = localStorage.getItem(
-        "cognitiveCurrentAccount"
-      );
-
-      if (currentOldId) ids.push(currentOldId);
-
-      const oldAccounts = read("cognitiveAccounts", {});
-
-      if (Array.isArray(oldAccounts.list)) {
-        oldAccounts.list.forEach(function (oldAccount) {
-          if (!oldAccount.isAdmin && oldAccount.id) {
-            ids.push(oldAccount.id);
-          }
-        });
-      }
-    } catch (error) {
-      console.warn("Could not inspect old accounts:", error);
-    }
-
-    // Include the common original local account ID.
-    ids.push("student-1");
-
-    return [...new Set(ids)];
-  }
 
  
 function findOldData(name) {
