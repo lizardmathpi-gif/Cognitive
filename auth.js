@@ -499,7 +499,8 @@
     getPrefs: getPrefs,
     setPrefs: setPrefs,
     loadData: loadData,
-    saveData: saveData,
-    renderAccountBox: renderAccountBox
+saveData: saveData,
+deleteData: deleteData,
+renderAccountBox: renderAccountBox
   };
 })();
