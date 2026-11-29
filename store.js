@@ -685,3 +685,5 @@
   applyToPage(initial);
   checkForNewPoints(initial);
 }
+
+})();
