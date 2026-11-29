@@ -37,12 +37,17 @@
   }
 
   function saveProgress(progress) {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(progress));
-    } catch (error) {
-      // Storage may be blocked; the page still works for this visit.
-    }
+  if (window.Auth) {
+    window.Auth.saveData("cognitiveProgress", progress);
+    return;
   }
+
+  try {
+    localStorage.setItem(KEY, JSON.stringify(progress));
+  } catch (error) {
+    // Storage may be blocked; the page still works for this visit.
+  }
+}
 
   function render() {
     const progress = loadProgress();
