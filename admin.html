@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,10 +12,8 @@
   <script src="supabase.js"></script>
   <script src="auth.js"></script>
 </head>
-
 <body>
 
-  
 <div class="admin-page">
 
   <aside class="admin-sidebar">
@@ -30,39 +27,51 @@
       <span class="sidebar-label">Nova</span>
     </a>
 
-    <nav class="sidebar-nav">
+    <nav class="sidebar-nav" aria-label="Administration">
 
-      <a href="#overview" class="sidebar-link active" title="Overview">
-        <span class="sidebar-icon">⌂</span>
+      <a href="#overview" class="sidebar-link active" data-view="overview" title="Overview">
+        <span class="sidebar-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        </span>
         <span class="sidebar-label">Overview</span>
       </a>
 
-      <a href="#users" class="sidebar-link" title="User Management">
-        <span class="sidebar-icon">♙</span>
-        <span class="sidebar-label">User Management</span>
+      <a href="#users" class="sidebar-link" data-view="users" title="Student records">
+        <span class="sidebar-icon">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>
+        </span>
+        <span class="sidebar-label">Student records</span>
       </a>
 
-      <a href="#content" class="sidebar-link" title="Learning Content">
-        <span class="sidebar-icon">▤</span>
-        <span class="sidebar-label">Learning Content</span>
+      <a href="#content" class="sidebar-link" data-view="content" title="Learning content">
+        <span class="sidebar-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>
+        </span>
+        <span class="sidebar-label">Learning content</span>
       </a>
 
-      <a href="#reports" class="sidebar-link" title="Reports">
-        <span class="sidebar-icon">▥</span>
+      <a href="#reports" class="sidebar-link" data-view="reports" title="Reports">
+        <span class="sidebar-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+        </span>
         <span class="sidebar-label">Reports</span>
       </a>
 
-      <a href="#settings" class="sidebar-link" title="Settings">
-        <span class="sidebar-icon">⚙</span>
+      <a href="#settings" class="sidebar-link" data-view="settings" title="Settings">
+        <span class="sidebar-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h2"/><path d="M10 17h10"/><circle cx="8" cy="17" r="2"/></svg>
+        </span>
         <span class="sidebar-label">Settings</span>
       </a>
 
     </nav>
 
     <div class="sidebar-bottom">
-      <a href="index.html" class="sidebar-link" title="Cognitive">
-        <span class="sidebar-icon">↗</span>
-        <span class="sidebar-label">Cognitive</span>
+      <a href="index.html" class="sidebar-link" title="Back to Cognitive">
+        <span class="sidebar-icon">
+          <svg viewBox="0 0 24 24"><path d="M10 6 4 12l6 6"/><path d="M4 12h16"/></svg>
+        </span>
+        <span class="sidebar-label">Back to Cognitive</span>
       </a>
     </div>
 
@@ -71,199 +80,168 @@
   <div class="admin-content">
 
     <header class="admin-header">
-      <div class="admin-page-name">Administration</div>
-      <span class="admin-badge">ADMINISTRATOR</span>
+      <div class="admin-page-name" id="page-name">Administration</div>
+      <span class="admin-badge">Administrator</span>
     </header>
 
     <main class="admin-main">
 
-      <section class="overview-section" id="overview">
-        <div class="section-label">PLATFORM MANAGEMENT / 01</div>
-
-        <div class="overview-heading">
+      <!-- OVERVIEW -->
+      <section class="admin-view" id="overview" data-title="Overview">
+        <div class="view-heading">
           <h1>Overview</h1>
-          <time datetime="2026-11-29">29 NOV 2026</time>
+          <time datetime="2026-11-29">29 Nov 2026</time>
         </div>
 
         <div class="admin-stat-grid">
           <article class="admin-stat">
-            <span>TOTAL ENROLLMENT</span>
-            <strong>—</strong>
+            <h2>Total enrollment</h2>
+            <strong id="stat-enrollment">—</strong>
             <p>Registered accounts</p>
           </article>
 
           <article class="admin-stat">
-            <span>ACTIVE LEARNERS</span>
-            <strong>—</strong>
+            <h2>Active learners</h2>
+            <strong id="stat-active">—</strong>
             <p>Recent participation</p>
           </article>
         </div>
+
+        <section class="manage-section">
+          <h2>Manage</h2>
+
+          <a href="#users" class="manage-item">
+            <span class="manage-icon">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>
+            </span>
+            <div class="manage-text">
+              <h3>Student records</h3>
+              <p>Accounts and permissions</p>
+            </div>
+            <span class="manage-arrow">›</span>
+          </a>
+
+          <a href="#content" class="manage-item">
+            <span class="manage-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>
+            </span>
+            <div class="manage-text">
+              <h3>Learning content</h3>
+              <p>Educational resources</p>
+            </div>
+            <span class="manage-arrow">›</span>
+          </a>
+
+          <a href="#reports" class="manage-item">
+            <span class="manage-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+            </span>
+            <div class="manage-text">
+              <h3>Reports</h3>
+              <p>Progress and engagement</p>
+            </div>
+            <span class="manage-arrow">›</span>
+          </a>
+
+          <a href="#settings" class="manage-item">
+            <span class="manage-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h2"/><path d="M10 17h10"/><circle cx="8" cy="17" r="2"/></svg>
+            </span>
+            <div class="manage-text">
+              <h3>Settings</h3>
+              <p>Platform configuration</p>
+            </div>
+            <span class="manage-arrow">›</span>
+          </a>
+        </section>
       </section>
 
-      <section class="directory-section">
-        <div class="directory-heading">ADMINISTRATIVE DIRECTORY</div>
+      <!-- STUDENT RECORDS -->
+      <section class="admin-view" id="users" data-title="Student records" hidden>
+        <div class="view-heading"><h1>Student records</h1></div>
+        <div class="empty-state">
+          <h2>No student list yet</h2>
+          <p>Accounts and permissions will appear here once this page is connected.</p>
+        </div>
+      </section>
 
-        <a href="#overview" class="directory-item">
-          <span class="directory-number">01</span>
-          <div class="directory-description">
-            <h3>Overview</h3>
-            <p>Platform summary</p>
-          </div>
-          <span class="directory-arrow">›</span>
-        </a>
+      <!-- LEARNING CONTENT -->
+      <section class="admin-view" id="content" data-title="Learning content" hidden>
+        <div class="view-heading"><h1>Learning content</h1></div>
+        <div class="empty-state">
+          <h2>No content to manage yet</h2>
+          <p>Educational resources will appear here once this page is connected.</p>
+        </div>
+      </section>
 
-        <a href="#users" class="directory-item">
-          <span class="directory-number">02</span>
-          <div class="directory-description">
-            <h3>Student records</h3>
-            <p>Accounts and permissions</p>
-          </div>
-          <span class="directory-arrow">›</span>
-        </a>
+      <!-- REPORTS -->
+      <section class="admin-view" id="reports" data-title="Reports" hidden>
+        <div class="view-heading"><h1>Reports</h1></div>
+        <div class="empty-state">
+          <h2>No reports yet</h2>
+          <p>Progress and engagement reports will appear here once this page is connected.</p>
+        </div>
+      </section>
 
-        <a href="#content" class="directory-item">
-          <span class="directory-number">03</span>
-          <div class="directory-description">
-            <h3>Learning content</h3>
-            <p>Educational resources</p>
-          </div>
-          <span class="directory-arrow">›</span>
-        </a>
-
-        <a href="#reports" class="directory-item">
-          <span class="directory-number">04</span>
-          <div class="directory-description">
-            <h3>Reports</h3>
-            <p>Progress and engagement</p>
-          </div>
-          <span class="directory-arrow">›</span>
-        </a>
-
-        <a href="#settings" class="directory-item">
-          <span class="directory-number">05</span>
-          <div class="directory-description">
-            <h3>Settings</h3>
-            <p>Platform configuration</p>
-          </div>
-          <span class="directory-arrow">›</span>
-        </a>
+      <!-- SETTINGS -->
+      <section class="admin-view" id="settings" data-title="Settings" hidden>
+        <div class="view-heading"><h1>Settings</h1></div>
+        <div class="empty-state">
+          <h2>No settings yet</h2>
+          <p>Platform configuration will appear here once this page is connected.</p>
+        </div>
       </section>
 
     </main>
   </div>
 </div>
 
-          <h2>Nova</h2>
-          <span>ADMINISTRATION</span>
-        </div>
-      </a>
+<script src="app-loader.js"></script>
 
-      <div class="admin-header-actions">
-        <span class="admin-badge">ADMINISTRATOR</span>
-        <a href="index.html" class="admin-home-link">
-          ← Return to Nova
-        </a>
-      </div>
-    </header>
+<script>
+  // Switch between admin sections using the URL hash
+  (function () {
+    const views = document.querySelectorAll(".admin-view");
+    const links = document.querySelectorAll(".sidebar-link[data-view]");
+    const pageName = document.getElementById("page-name");
 
-    <main class="admin-main">
+    function showView() {
+      const id = location.hash.slice(1) || "overview";
+      const target = document.getElementById(id);
+      const active = target && target.classList.contains("admin-view") ? id : "overview";
 
-      <section class="overview-section" id="overview">
-        <div class="section-label">PLATFORM MANAGEMENT / 01</div>
+      views.forEach(function (view) {
+        view.hidden = view.id !== active;
+      });
+      links.forEach(function (link) {
+        link.classList.toggle("active", link.dataset.view === active);
+      });
+      pageName.textContent = document.getElementById(active).dataset.title;
+      window.scrollTo(0, 0);
+    }
 
-        <div class="overview-heading">
-          <h1>Overview</h1>
-          <time datetime="2026-11-29">29 NOV 2026</time>
-        </div>
+    window.addEventListener("hashchange", showView);
+    showView();
+  })();
+</script>
 
-        <div class="admin-stat-grid">
-          <article class="admin-stat">
-            <span>TOTAL ENROLLMENT</span>
-            <strong>—</strong>
-            <p>Registered accounts</p>
-          </article>
+<script>
+  // Only administrators can see this page
+  (async function () {
+    try {
+      await Auth.ready;
 
-          <article class="admin-stat">
-            <span>ACTIVE LEARNERS</span>
-            <strong>—</strong>
-            <p>Recent participation</p>
-          </article>
-        </div>
-      </section>
+      const isAdmin = await Auth.adminSignIn();
 
-      <section class="directory-section">
-        <div class="directory-heading">
-          ADMINISTRATIVE DIRECTORY
-        </div>
-
-        <a href="#overview" class="directory-item">
-          <span class="directory-number">01</span>
-          <div class="directory-description">
-            <h3>Overview</h3>
-            <p>Platform summary</p>
-          </div>
-          <span class="directory-arrow">›</span>
-        </a>
-
-        <a href="#users" class="directory-item">
-          <span class="directory-number">02</span>
-          <div class="directory-description">
-            <h3>Student records</h3>
-            <p>Accounts and permissions</p>
-          </div>
-          <span class="directory-arrow">›</span>
-        </a>
-
-        <a href="#content" class="directory-item">
-          <span class="directory-number">03</span>
-          <div class="directory-description">
-            <h3>Learning content</h3>
-            <p>Educational resources</p>
-          </div>
-          <span class="directory-arrow">›</span>
-        </a>
-
-        <a href="#reports" class="directory-item">
-          <span class="directory-number">04</span>
-          <div class="directory-description">
-            <h3>Reports</h3>
-            <p>Progress and engagement</p>
-          </div>
-          <span class="directory-arrow">›</span>
-        </a>
-
-        <a href="#settings" class="directory-item">
-          <span class="directory-number">05</span>
-          <div class="directory-description">
-            <h3>Settings</h3>
-            <p>Platform configuration</p>
-          </div>
-          <span class="directory-arrow">›</span>
-        </a>
-
-      </section>
-
-    </main>
-  </div>
-
-  <script src="app-loader.js"></script>
-
-  <script>
-    (async function () {
-      try {
-        await Auth.ready;
-
-        const isAdmin = await Auth.adminSignIn();
-
-        if (!isAdmin) {
-          window.location.replace("index.html");
-        }
-      } catch (error) {
-        console.error("Admin authorization failed:", error);
-        window.location.replace("login.html");
+      if (!isAdmin) {
+        window.location.replace("index.html");
       }
-    })();
-  </script>
+    } catch (error) {
+      console.error("Admin authorization failed:", error);
+      window.location.replace("login.html");
+    }
+  })();
+</script>
 
 </body>
 </html>
