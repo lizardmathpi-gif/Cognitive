@@ -670,7 +670,18 @@
     renderPreview: renderPreview
   };
 
+  if (window.Auth && window.Auth.ready) {
+  window.Auth.ready
+    .then(function () {
+      const initial = load();
+      applyToPage(initial);
+      checkForNewPoints(initial);
+    })
+    .catch(function (error) {
+      console.error("Could not initialize the store:", error);
+    });
+} else {
   const initial = load();
   applyToPage(initial);
   checkForNewPoints(initial);
-})();
+}
