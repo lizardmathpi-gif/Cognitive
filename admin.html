@@ -19,6 +19,23 @@
     <p>Administrator dashboard is being rebuilt.</p>
   </main>
 
-  <script src="app-loader.js"></script>
+    <script src="app-loader.js"></script>
+
+  <script>
+    (async function () {
+      try {
+        await Auth.ready;
+
+        const isAdmin = await Auth.adminSignIn();
+
+        if (!isAdmin) {
+          window.location.replace("index.html");
+        }
+      } catch (error) {
+        console.error("Admin authorization failed:", error);
+        window.location.replace("login.html");
+      }
+    })();
+  </script>
 </body>
 </html>
