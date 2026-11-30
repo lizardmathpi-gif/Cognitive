@@ -133,13 +133,43 @@
         </ul>
       </section>
 
-      <section class="admin-view" id="users" data-title="Student records" hidden>
-        <div class="page-top"><h1 class="page-heading">Student records</h1></div>
-        <div class="panel empty-state">
-          <h2>No student list yet</h2>
-          <p>Accounts and permissions will appear here once this page is connected.</p>
-        </div>
-      </section>
+      
+<section class="admin-view" id="users" data-title="Student records" hidden>
+  <div class="page-top">
+    <h1 class="page-heading">Student records</h1>
+  </div>
+
+  <div class="panel">
+    <h2 class="section-title">Add gems</h2>
+    <p class="blurb">Select a student and add gems to their account.</p>
+
+    <label for="target">Student account</label>
+    <select id="target">
+      <option value="">Loading students...</option>
+    </select>
+
+    <label for="gem-amount">Gem amount</label>
+    <input
+      id="gem-amount"
+      type="number"
+      min="1"
+      step="1"
+      placeholder="Enter amount"
+    >
+
+    <button id="add-gems" type="button" disabled>
+      Add gems
+    </button>
+
+    <p id="admin-message" role="status"></p>
+  </div>
+
+  <h2 class="section-title">Student balances</h2>
+  <div id="student-list" class="admin-stat-grid">
+    <p>Loading student accounts...</p>
+  </div>
+</section>
+
 
       <section class="admin-view" id="content" data-title="Learning content" hidden>
         <div class="page-top"><h1 class="page-heading">Learning content</h1></div>
