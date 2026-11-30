@@ -133,43 +133,75 @@
         </ul>
       </section>
 
-      
-<section class="admin-view" id="users" data-title="Student records" hidden>
-  <div class="page-top">
-    <h1 class="page-heading">Student records</h1>
-  </div>
+      <section class="admin-view" id="users" data-title="Student records" hidden>
+        <div class="page-top">
+          <h1 class="page-heading">Student records</h1>
+        </div>
 
-  <div class="panel">
-    <h2 class="section-title">Add gems</h2>
-    <p class="blurb">Select a student and add gems to their account.</p>
+        <input
+          id="student-search"
+          class="search"
+          type="search"
+          placeholder="Search students by name or username"
+          aria-label="Search students"
+          autocomplete="off"
+        >
 
-    <label for="target">Student account</label>
-    <select id="target">
-      <option value="">Loading students...</option>
-    </select>
+        <div class="panel">
+          <div class="admin-stat-grid">
+            <div class="admin-stat">
+              <strong id="total-students">—</strong>
+              <span>Students</span>
+            </div>
+            <div class="admin-stat">
+              <strong id="total-gems">—</strong>
+              <span>Gems in circulation</span>
+            </div>
+          </div>
+        </div>
 
-    <label for="gem-amount">Gem amount</label>
-    <input
-      id="gem-amount"
-      type="number"
-      min="1"
-      step="1"
-      placeholder="Enter amount"
-    >
+        <h2 class="section-title">Adjust gems</h2>
+        <div class="panel adjust-panel">
+          <div class="adjust-student">
+            <small>Selected student</small>
+            <strong id="selected-name">None selected</strong>
+            <span id="selected-balance">Choose a student from the list below.</span>
+          </div>
 
-    <button id="add-gems" type="button" disabled>
-      Add gems
-    </button>
+          <div class="adjust-controls">
+            <div class="seg" role="group" aria-label="Add or remove gems">
+              <button type="button" id="mode-add" class="active" aria-pressed="true">Add</button>
+              <button type="button" id="mode-remove" aria-pressed="false">Remove</button>
+            </div>
 
-    <p id="admin-message" role="status"></p>
-  </div>
+            <input
+              id="gem-amount"
+              class="amount-input"
+              type="number"
+              min="1"
+              step="1"
+              placeholder="Amount"
+              aria-label="Gem amount"
+            >
 
-  <h2 class="section-title">Student balances</h2>
-  <div id="student-list" class="admin-stat-grid">
-    <p>Loading student accounts...</p>
-  </div>
-</section>
+            <button id="apply-gems" class="primary-button" type="button" disabled>Add gems</button>
+          </div>
 
+          <p id="admin-message" class="admin-message" role="status"></p>
+        </div>
+
+        <h2 class="section-title">All students <span id="list-count" class="count-note"></span></h2>
+        <div class="student-table" role="table" aria-label="Students">
+          <div class="student-head" role="row">
+            <span role="columnheader">Student</span>
+            <span role="columnheader">Username</span>
+            <span role="columnheader" class="col-gems">Gem total</span>
+          </div>
+          <div id="student-list" role="rowgroup">
+            <p class="table-empty">Loading student accounts...</p>
+          </div>
+        </div>
+      </section>
 
       <section class="admin-view" id="content" data-title="Learning content" hidden>
         <div class="page-top"><h1 class="page-heading">Learning content</h1></div>
