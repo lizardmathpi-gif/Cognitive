@@ -1,20 +1,27 @@
+
 // ----- Sidebar toggle, remembered between pages -----
 const root = document.documentElement;
 const toggle = document.querySelector(".menu-toggle");
 
-// The script in the <head> already applied the saved choice.
-// Here we just make the button's label match it.
-toggle.setAttribute("aria-expanded", String(!root.classList.contains("sidebar-collapsed")));
+// Only initialize the standard sidebar on pages that have it.
+if (toggle) {
+  toggle.setAttribute(
+    "aria-expanded",
+    String(!root.classList.contains("sidebar-collapsed"))
+  );
 
-toggle.addEventListener("click", function () {
-  const collapsed = root.classList.toggle("sidebar-collapsed");
-  toggle.setAttribute("aria-expanded", String(!collapsed));
-  try {
-    localStorage.setItem("sidebarCollapsed", String(collapsed));
-  } catch (error) {
-    // Ignore: we just can't remember the choice.
-  }
-});
+  toggle.addEventListener("click", function () {
+    const collapsed = root.classList.toggle("sidebar-collapsed");
+    toggle.setAttribute("aria-expanded", String(!collapsed));
+
+    try {
+      localStorage.setItem("sidebarCollapsed", String(collapsed));
+    } catch (error) {
+      // Ignore: we just can't remember the choice.
+    }
+  });
+}
+
 // ----- Topic search (only runs on pages that have a search box) -----
 const search = document.querySelector("#topic-search");
 
