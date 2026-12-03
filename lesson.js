@@ -298,7 +298,7 @@ function initializeScienceStepper() {
         String(practiceIndex + 1)
       );
 
-      progressPanel.hidden = false;
+      progressPanel.hidden = true;
     } else {
       progressPanel.hidden = true;
     }
