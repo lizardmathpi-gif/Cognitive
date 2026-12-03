@@ -335,42 +335,4 @@ function initializeScienceStepper() {
   showStep(0);
 }
 
-    function updateNavigationControls(controls) {
-      const step = steps[currentStep];
-      const percent = ((currentStep + 1) / steps.length) * 100;
-
-      controls.title.textContent = step.title;
-      controls.count.textContent =
-        "Step " + (currentStep + 1) + " of " + steps.length;
-
-      controls.fill.style.width = percent + "%";
-      controls.track.setAttribute("aria-valuenow", String(currentStep + 1));
-
-      controls.previous.disabled = currentStep === 0;
-      controls.next.disabled = currentStep === steps.length - 1;
-
-      controls.next.textContent =
-        currentStep === steps.length - 1 ? "Finished" : "Next →";
-    }
-
-    function showStep(index) {
-      currentStep = Math.max(0, Math.min(index, steps.length - 1));
-
-      steps.forEach(function (step, stepIndex) {
-        step.element.hidden = stepIndex !== currentStep;
-      });
-
-      if (practiceHeading) {
-        practiceHeading.hidden = steps[currentStep].type !== "problem";
-      }
-
-      updateNavigationControls(topControls);
-      updateNavigationControls(bottomControls);
-
-      // Bring the student back to the lesson heading when changing steps.
-      titleEl.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    showStep(0);
-  }
 })();
