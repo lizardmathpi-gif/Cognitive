@@ -3078,3 +3078,124 @@ window.LESSONS["6th-grade/dividing-fractions-and-decimals"].video = {
   youtubeId: "Insert here", 
   title: "Dividing fractions and decimals" 
 };
+
+
+window.LESSONS["6th-science/plate-tectonics-and-earth-structure"] = {
+  intro: "Explore the structure of Earth, discover how tectonic plates move, and investigate how their interactions shape the planet.",
+  learn: [
+    {
+      heading: "The Layers of Earth",
+      paragraphs: [
+        "Earth is made of several layers, each with different properties. Scientists study these layers using evidence such as seismic waves produced by earthquakes.",
+        "The crust is Earth's thin, solid outer layer. It includes the continents and the ocean floor. Beneath it is the mantle, a very thick layer of hot rock. Although most of the mantle is solid, it can slowly flow over extremely long periods of time.",
+        "Below the mantle is the outer core, which is made mostly of liquid iron and nickel. At the center is the inner core, made mostly of solid iron and nickel. The immense pressure at Earth's center keeps the inner core solid despite its high temperature."
+      ],
+      example: "From the surface toward the center, the layers are: crust → mantle → outer core → inner core. Remember that the outer core is liquid, while the inner core is solid."
+    },
+    {
+      heading: "The Lithosphere and Tectonic Plates",
+      paragraphs: [
+        "Earth's outer rigid layer is called the lithosphere. It consists of the crust and the uppermost part of the mantle.",
+        "The lithosphere is divided into enormous sections called tectonic plates. These plates fit together somewhat like pieces of a giant puzzle. Some carry continents, some carry ocean floors, and some carry both.",
+        "Tectonic plates move very slowly, usually only a few centimeters each year. Their movement is related to processes inside Earth, including the slow movement of mantle material, the sinking of dense plates, and forces at mid-ocean ridges."
+      ],
+      example: "A tectonic plate might move about 5 centimeters in one year. That seems small, but over one million years, movement at that rate would add up to about 50 kilometers."
+    },
+    {
+      heading: "Divergent and Convergent Boundaries",
+      paragraphs: [
+        "A plate boundary is a place where two tectonic plates meet. At a divergent boundary, plates move apart. Hot material rises from below, cools, and can form new crust. This happens at many mid-ocean ridges.",
+        "At a convergent boundary, plates move toward each other. Sometimes one plate sinks beneath another in a process called subduction. This can form deep ocean trenches, earthquakes, and volcanoes.",
+        "When two continental plates collide, neither easily sinks beneath the other. Instead, the crust can fold and rise, forming large mountain ranges."
+      ],
+      example: "The Mid-Atlantic Ridge is a divergent boundary where new oceanic crust forms. The Himalayas formed as the Indian Plate collided with the Eurasian Plate."
+    },
+    {
+      heading: "Transform Boundaries and Earth's Hazards",
+      paragraphs: [
+        "At a transform boundary, two plates slide horizontally past one another. They do not create or destroy large amounts of crust at the boundary.",
+        "Friction can cause the plates to become temporarily stuck. Stress builds up until rocks suddenly slip, releasing energy as an earthquake.",
+        "Earthquakes can occur at all three types of plate boundaries. Volcanoes are especially common at many convergent and divergent boundaries, although not every plate boundary has volcanoes."
+      ],
+      example: "The San Andreas Fault in California is a well-known transform boundary. The Pacific Plate and North American Plate slide past one another there."
+    },
+    {
+      heading: "Evidence for Plate Tectonics",
+      paragraphs: [
+        "Scientists developed the theory of plate tectonics using several independent lines of evidence. One early clue was that the coastlines of some continents, especially South America and Africa, appear to fit together.",
+        "Scientists also discovered matching fossils and similar rock formations on continents now separated by oceans. These clues suggest that the continents were once connected.",
+        "Evidence from the ocean floor provided further support. New crust forms at mid-ocean ridges, and the ocean floor generally becomes older farther away from these ridges. Modern GPS measurements also show that tectonic plates are moving today."
+      ],
+      example: "If matching fossils of the same ancient land animal are found in both South America and Africa, that supports the idea that the continents were once joined."
+    }
+  ],
+  problems: [
+    {
+      id: "6th-science/plate-tectonics-and-earth-structure/1",
+      question: "Which layer of Earth is made mostly of liquid iron and nickel?",
+      options: ["Crust", "Mantle", "Outer core", "Inner core"],
+      answer: 2,
+      explanation: "The outer core is made mostly of liquid iron and nickel. The inner core has a similar composition but is solid because of the immense pressure."
+    },
+    {
+      id: "6th-science/plate-tectonics-and-earth-structure/2",
+      question: "What two parts make up the lithosphere?",
+      options: [
+        "Crust and uppermost mantle",
+        "Outer core and inner core",
+        "Mantle and outer core",
+        "Crust and inner core"
+      ],
+      answer: 0,
+      explanation: "The lithosphere is Earth's rigid outer layer. It includes the crust and the uppermost part of the mantle."
+    },
+    {
+      id: "6th-science/plate-tectonics-and-earth-structure/3",
+      question: "What happens at a divergent plate boundary?",
+      options: [
+        "Two plates collide",
+        "Two plates move apart",
+        "Two plates slide past each other",
+        "One plate stops moving permanently"
+      ],
+      answer: 1,
+      explanation: "At divergent boundaries, plates move apart. Magma can rise, cool, and form new crust."
+    },
+    {
+      id: "6th-science/plate-tectonics-and-earth-structure/4",
+      question: "What is subduction?",
+      options: [
+        "The formation of a new continent",
+        "The melting of Earth's inner core",
+        "The sinking of one tectonic plate beneath another",
+        "Two plates sliding past each other"
+      ],
+      answer: 2,
+      explanation: "Subduction occurs when one tectonic plate sinks beneath another, usually at a convergent boundary."
+    },
+    {
+      id: "6th-science/plate-tectonics-and-earth-structure/5",
+      question: "Which type of plate boundary is associated with the San Andreas Fault?",
+      options: [
+        "Divergent",
+        "Convergent",
+        "Transform",
+        "Subduction"
+      ],
+      answer: 2,
+      explanation: "The San Andreas Fault is a transform boundary. The plates slide horizontally past each other."
+    },
+    {
+      id: "6th-science/plate-tectonics-and-earth-structure/6",
+      question: "Which observation provides evidence that continents were once connected?",
+      options: [
+        "The inner core is solid",
+        "Matching fossils are found on continents separated by oceans",
+        "Earth has a magnetic field",
+        "The mantle is very thick"
+      ],
+      answer: 1,
+      explanation: "Matching fossils on continents now separated by oceans support the idea that those continents were once joined."
+    }
+  ]
+};
