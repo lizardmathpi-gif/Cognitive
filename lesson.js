@@ -266,8 +266,25 @@ function initializeScienceStepper() {
   });
 
   nextButton.addEventListener("click", function () {
-    showStep(currentStep + 1);
-  });
+  const current = steps[currentStep];
+
+  if (current.type === "problem") {
+    const correctAnswer = current.element.querySelector(".option.correct");
+
+    if (!correctAnswer) {
+      const feedback = current.element.querySelector(".feedback");
+
+      if (feedback) {
+        feedback.className = "feedback bad";
+        feedback.textContent = "Answer this question correctly before continuing.";
+      }
+
+      return;
+    }
+  }
+
+  showStep(currentStep + 1);
+});
 
   // Only one navigation row, at the bottom of the card.
   lessonBody.appendChild(navigation);
