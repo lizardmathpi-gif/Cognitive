@@ -174,120 +174,166 @@
     initializeScienceStepper();
   }
 
-  function initializeScienceStepper() {
-    const steps = [];
+  
+function initializeScienceStepper() {
+  const steps = [];
 
-    if (videoBox && !videoBox.hidden) {
-      steps.push({
-        element: videoBox,
-        type: "video",
-        title: "Video lesson"
-      });
-    }
-
-    Array.from(learn.children).forEach(function (element) {
-      steps.push({
-        element: element,
-        type: "learn",
-        title: element.querySelector("h3")?.textContent || "Lesson"
-      });
+  if (videoBox && !videoBox.hidden) {
+    steps.push({
+      element: videoBox,
+      type: "video",
+      title: "Video lesson"
     });
+  }
 
-    Array.from(problemsEl.children).forEach(function (element) {
-      steps.push({
-        element: element,
-        type: "problem",
-        title: "Practice"
-      });
+  Array.from(learn.children).forEach(function (element) {
+    steps.push({
+      element: element,
+      type: "learn",
+      title: element.querySelector("h3")?.textContent || "Lesson"
     });
+  });
 
-    if (!steps.length) return;
+  Array.from(problemsEl.children).forEach(function (element, index) {
+    steps.push({
+      element: element,
+      type: "problem",
+      title: "Practice",
+      problemNumber: index + 1
+    });
+  });
 
-    const lessonBody = document.querySelector(".lesson-body");
-    const practiceHeading = document.querySelector(".section-title");
-    const progressPanel = document.querySelector(".lesson-progress");
+  if (!steps.length) return;
 
-    let currentStep = 0;
+  const lessonBody = document.querySelector(".lesson-body");
+  const practiceHeading = document.querySelector(".section-title");
+  const progressPanel = document.querySelector(".lesson-progress");
 
-    // Create the navigation interface.
-    const navigation = document.createElement("div");
-    navigation.className = "lesson-step-navigation";
+  // Apply the Science-only lesson card.
+  lessonBody.classList.add("science-stepper");
 
-    const stepInfo = document.createElement("div");
-    stepInfo.className = "lesson-step-information";
+  let currentStep = 0;
 
-    const stepTitle = document.createElement("h3");
-    stepTitle.className = "lesson-step-title";
+  const practiceSteps = steps.filter(function (step) {
+    return step.type === "problem";
+  });
 
-    const stepCount = document.createElement("p");
-    stepCount.className = "lesson-step-count";
-    stepCount.setAttribute("aria-live", "polite");
+  // Create one navigation row at the bottom.
+  const navigation = document.createElement("div");
+  navigation.className = "lesson-step-navigation";
 
-    const stepTrack = document.createElement("div");
-    stepTrack.className = "lesson-step-track";
-    stepTrack.setAttribute("role", "progressbar");
-    stepTrack.setAttribute("aria-valuemin", "0");
-    stepTrack.setAttribute("aria-valuemax", String(steps.length));
-    stepTrack.setAttribute("aria-valuenow", "1");
+  const stepInfo = document.createElement("div");
+  stepInfo.className = "lesson-step-information";
 
-    const stepFill = document.createElement("span");
-    stepFill.className = "lesson-step-fill";
-    stepTrack.appendChild(stepFill);
+  const stepTitle = document.createElement("h3");
+  stepTitle.className = "lesson-step-title";
 
-    stepInfo.append(stepTitle, stepCount, stepTrack);
+  const stepCount = document.createElement("p");
+  stepCount.className = "lesson-step-count";
+  stepCount.setAttribute("aria-live", "polite");
 
-    const controls = document.createElement("div");
-    controls.className = "lesson-step-controls";
+  const stepTrack = document.createElement("div");
+  stepTrack.className = "lesson-step-track";
+  stepTrack.setAttribute("role", "progressbar");
+  stepTrack.setAttribute("aria-valuemin", "0");
+  stepTrack.setAttribute("aria-valuemax", String(practiceSteps.length));
+  stepTrack.hidden = true;
 
-    const previousButton = document.createElement("button");
-    previousButton.type = "button";
-    previousButton.className = "lesson-step-button";
-    previousButton.textContent = "← Previous";
+  const stepFill = document.createElement("span");
+  stepFill.className = "lesson-step-fill";
+  stepTrack.appendChild(stepFill);
 
-    const nextButton = document.createElement("button");
-    nextButton.type = "button";
-    nextButton.className = "lesson-step-button";
-    nextButton.textContent = "Next →";
+  stepInfo.append(stepTitle, stepCount, stepTrack);
 
-    controls.append(previousButton, nextButton);
-    navigation.append(stepInfo, controls);
+  const controls = document.createElement("div");
+  controls.className = "lesson-step-controls";
 
-    // Keep the step controls visible before and after the lesson content.
-    const topNavigation = navigation.cloneNode(true);
-    const bottomNavigation = navigation;
+  const previousButton = document.createElement("button");
+  previousButton.type = "button";
+  previousButton.className = "lesson-step-button";
+  previousButton.textContent = "← Back";
 
-    function configureNavigation(container) {
-      const previous = container.querySelector(".lesson-step-button:first-child");
-      const next = container.querySelector(".lesson-step-button:last-child");
+  const nextButton = document.createElement("button");
+  nextButton.type = "button";
+  nextButton.className = "lesson-step-button";
+  nextButton.textContent = "Next →";
 
-      previous.addEventListener("click", function () {
-        showStep(currentStep - 1);
-      });
+  controls.append(previousButton, nextButton);
+  navigation.append(stepInfo, controls);
 
-      next.addEventListener("click", function () {
-        showStep(currentStep + 1);
-      });
+  previousButton.addEventListener("click", function () {
+    showStep(currentStep - 1);
+  });
 
-      return {
-        title: container.querySelector(".lesson-step-title"),
-        count: container.querySelector(".lesson-step-count"),
-        track: container.querySelector(".lesson-step-track"),
-        fill: container.querySelector(".lesson-step-fill"),
-        previous: previous,
-        next: next
-      };
-    }
+  nextButton.addEventListener("click", function () {
+    showStep(currentStep + 1);
+  });
 
-    const topControls = configureNavigation(topNavigation);
-    const bottomControls = configureNavigation(bottomNavigation);
+  // Only one navigation row, at the bottom of the card.
+  lessonBody.appendChild(navigation);
 
-    if (progressPanel) {
-      lessonBody.insertBefore(topNavigation, progressPanel);
+  function updateNavigation() {
+    const step = steps[currentStep];
+
+    stepTitle.textContent = step.title;
+
+    const isPractice = step.type === "problem";
+
+    // Progress information appears only during practice.
+    stepCount.hidden = !isPractice;
+    stepTrack.hidden = !isPractice;
+
+    if (isPractice) {
+      const practiceIndex = practiceSteps.indexOf(step);
+      const percent =
+        ((practiceIndex + 1) / practiceSteps.length) * 100;
+
+      stepCount.textContent =
+        "Question " + (practiceIndex + 1) +
+        " of " + practiceSteps.length;
+
+      stepFill.style.width = percent + "%";
+      stepTrack.setAttribute(
+        "aria-valuenow",
+        String(practiceIndex + 1)
+      );
+
+      progressPanel.hidden = false;
     } else {
-      lessonBody.insertBefore(topNavigation, lessonBody.firstChild);
+      progressPanel.hidden = true;
     }
 
-    lessonBody.appendChild(bottomNavigation);
+    previousButton.disabled = currentStep === 0;
+    nextButton.disabled = currentStep === steps.length - 1;
+    nextButton.textContent =
+      currentStep === steps.length - 1 ? "Finished" : "Next →";
+  }
+
+  function showStep(index) {
+    currentStep = Math.max(
+      0,
+      Math.min(index, steps.length - 1)
+    );
+
+    steps.forEach(function (step, stepIndex) {
+      step.element.hidden = stepIndex !== currentStep;
+    });
+
+    if (practiceHeading) {
+      practiceHeading.hidden =
+        steps[currentStep].type !== "problem";
+    }
+
+    updateNavigation();
+
+    titleEl.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+
+  showStep(0);
+}
 
     function updateNavigationControls(controls) {
       const step = steps[currentStep];
