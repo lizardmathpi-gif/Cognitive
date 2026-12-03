@@ -3199,3 +3199,4 @@ window.LESSONS["6th-science/plate-tectonics-and-earth-structure"] = {
     }
   ]
 };
+
