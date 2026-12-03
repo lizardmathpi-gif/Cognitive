@@ -1,4 +1,5 @@
-// Draws a lesson page: the video, the teaching blocks, then the practice problems.
+
+// Draws a lesson page with optional step-by-step navigation for Science.
 (function () {
   const key = decodeURIComponent(window.location.hash.replace(/^#/, ""));
   const lesson = (window.LESSONS || {})[key];
@@ -29,6 +30,7 @@
 
   const progress = window.CognitiveProgress;
   const store = window.CognitiveStore;
+  const isScience = course.subject === "science";
   const courseUrl = "course.html#" + course.id;
 
   document.title = topic.name + " | Cognitive";
@@ -91,7 +93,7 @@
     const solved = lesson.problems.filter(function (p) {
       return progress.isSolved(p.id);
     }).length;
-    const percent = Math.round((solved / total) * 100);
+    const percent = total ? Math.round((solved / total) * 100) : 0;
 
     fill.style.width = percent + "%";
     bar.setAttribute("aria-valuenow", String(percent));
@@ -152,7 +154,7 @@
       return button;
     });
 
-    // If this problem was solved on an earlier visit, show it as solved.
+    // Restore previously solved questions.
     if (progress.isSolved(problem.id)) {
       buttons[problem.answer].classList.add("correct");
       buttons.forEach(function (b) { b.disabled = true; });
@@ -165,4 +167,164 @@
   });
 
   updateProgress();
+
+  // ----- Science step-by-step lesson player -----
+  // Math keeps its original scrolling lesson layout.
+  if (isScience) {
+    initializeScienceStepper();
+  }
+
+  function initializeScienceStepper() {
+    const steps = [];
+
+    if (videoBox && !videoBox.hidden) {
+      steps.push({
+        element: videoBox,
+        type: "video",
+        title: "Video lesson"
+      });
+    }
+
+    Array.from(learn.children).forEach(function (element) {
+      steps.push({
+        element: element,
+        type: "learn",
+        title: element.querySelector("h3")?.textContent || "Lesson"
+      });
+    });
+
+    Array.from(problemsEl.children).forEach(function (element) {
+      steps.push({
+        element: element,
+        type: "problem",
+        title: "Practice"
+      });
+    });
+
+    if (!steps.length) return;
+
+    const lessonBody = document.querySelector(".lesson-body");
+    const practiceHeading = document.querySelector(".section-title");
+    const progressPanel = document.querySelector(".lesson-progress");
+
+    let currentStep = 0;
+
+    // Create the navigation interface.
+    const navigation = document.createElement("div");
+    navigation.className = "lesson-step-navigation";
+
+    const stepInfo = document.createElement("div");
+    stepInfo.className = "lesson-step-information";
+
+    const stepTitle = document.createElement("h3");
+    stepTitle.className = "lesson-step-title";
+
+    const stepCount = document.createElement("p");
+    stepCount.className = "lesson-step-count";
+    stepCount.setAttribute("aria-live", "polite");
+
+    const stepTrack = document.createElement("div");
+    stepTrack.className = "lesson-step-track";
+    stepTrack.setAttribute("role", "progressbar");
+    stepTrack.setAttribute("aria-valuemin", "0");
+    stepTrack.setAttribute("aria-valuemax", String(steps.length));
+    stepTrack.setAttribute("aria-valuenow", "1");
+
+    const stepFill = document.createElement("span");
+    stepFill.className = "lesson-step-fill";
+    stepTrack.appendChild(stepFill);
+
+    stepInfo.append(stepTitle, stepCount, stepTrack);
+
+    const controls = document.createElement("div");
+    controls.className = "lesson-step-controls";
+
+    const previousButton = document.createElement("button");
+    previousButton.type = "button";
+    previousButton.className = "lesson-step-button";
+    previousButton.textContent = "← Previous";
+
+    const nextButton = document.createElement("button");
+    nextButton.type = "button";
+    nextButton.className = "lesson-step-button";
+    nextButton.textContent = "Next →";
+
+    controls.append(previousButton, nextButton);
+    navigation.append(stepInfo, controls);
+
+    // Keep the step controls visible before and after the lesson content.
+    const topNavigation = navigation.cloneNode(true);
+    const bottomNavigation = navigation;
+
+    function configureNavigation(container) {
+      const previous = container.querySelector(".lesson-step-button:first-child");
+      const next = container.querySelector(".lesson-step-button:last-child");
+
+      previous.addEventListener("click", function () {
+        showStep(currentStep - 1);
+      });
+
+      next.addEventListener("click", function () {
+        showStep(currentStep + 1);
+      });
+
+      return {
+        title: container.querySelector(".lesson-step-title"),
+        count: container.querySelector(".lesson-step-count"),
+        track: container.querySelector(".lesson-step-track"),
+        fill: container.querySelector(".lesson-step-fill"),
+        previous: previous,
+        next: next
+      };
+    }
+
+    const topControls = configureNavigation(topNavigation);
+    const bottomControls = configureNavigation(bottomNavigation);
+
+    if (progressPanel) {
+      lessonBody.insertBefore(topNavigation, progressPanel);
+    } else {
+      lessonBody.insertBefore(topNavigation, lessonBody.firstChild);
+    }
+
+    lessonBody.appendChild(bottomNavigation);
+
+    function updateNavigationControls(controls) {
+      const step = steps[currentStep];
+      const percent = ((currentStep + 1) / steps.length) * 100;
+
+      controls.title.textContent = step.title;
+      controls.count.textContent =
+        "Step " + (currentStep + 1) + " of " + steps.length;
+
+      controls.fill.style.width = percent + "%";
+      controls.track.setAttribute("aria-valuenow", String(currentStep + 1));
+
+      controls.previous.disabled = currentStep === 0;
+      controls.next.disabled = currentStep === steps.length - 1;
+
+      controls.next.textContent =
+        currentStep === steps.length - 1 ? "Finished" : "Next →";
+    }
+
+    function showStep(index) {
+      currentStep = Math.max(0, Math.min(index, steps.length - 1));
+
+      steps.forEach(function (step, stepIndex) {
+        step.element.hidden = stepIndex !== currentStep;
+      });
+
+      if (practiceHeading) {
+        practiceHeading.hidden = steps[currentStep].type !== "problem";
+      }
+
+      updateNavigationControls(topControls);
+      updateNavigationControls(bottomControls);
+
+      // Bring the student back to the lesson heading when changing steps.
+      titleEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    showStep(0);
+  }
 })();
