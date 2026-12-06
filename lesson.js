@@ -346,12 +346,13 @@ function initializeScienceStepper() {
     previousButton.disabled = currentStep === 0;
     nextButton.disabled = currentStep === steps.length - 1;
         if (step.type === "practice-intro") {
-      nextButton.textContent = "Start practice →";
-    } else {
-      nextButton.textContent =
-        currentStep === steps.length - 1 ? "Finished" : "Next →";
-    }
-  }
+  nextButton.textContent = "Start practice →";
+  nextButton.classList.add("is-primary");
+} else {
+  nextButton.textContent =
+    currentStep === steps.length - 1 ? "Finished" : "Next →";
+  nextButton.classList.remove("is-primary");
+}
 
   function showStep(index) {
     currentStep = Math.max(
