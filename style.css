@@ -2052,3 +2052,52 @@ html[data-motion="reduce"] *::after {
     padding: 1rem;
   }
 }
+
+/* ---------- Science practice introduction ---------- */
+
+.science-stepper .practice-intro {
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+.science-stepper .practice-intro h3 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.science-stepper .practice-intro p {
+  max-width:  thirty;
+  max-width: 32rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.science-stepper .lesson-step-button.is-primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+  min-width: 10rem;
+}
+
+.science-stepper .lesson-step-button.is-primary:hover {
+  filter: brightness(1.1);
+}
+
+@media (max-width: 600px) {
+  .science-stepper .practice-intro {
+    min-height: 220px;
+    padding: 2rem 1rem;
+  }
+}
