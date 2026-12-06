@@ -60,20 +60,165 @@
     videoBox.hidden = false;
   }
 
-  // ----- Learn -----
-  lesson.learn.forEach(function (block) {
-    const section = document.createElement("section");
-    section.className = "learn-block";
+ 
+// ----- Learn -----
 
-    const heading = document.createElement("h3");
-    heading.textContent = block.heading;
-    section.appendChild(heading);
+function createPlateBoundaryExplorer() {
+  const section = document.createElement("section");
+  section.className = "plate-boundary-explorer";
 
-    block.paragraphs.forEach(function (text) {
-      const p = document.createElement("p");
-      p.textContent = text;
-      section.appendChild(p);
+  const heading = document.createElement("h3");
+  heading.textContent = "Interactive Plate Boundary Explorer";
+
+  const description = document.createElement("p");
+  description.textContent =
+    "Select a boundary type to see how tectonic plates interact.";
+
+  const controls = document.createElement("div");
+  controls.className = "plate-boundary-controls";
+
+  const diagram = document.createElement("div");
+  diagram.className = "plate-boundary-diagram";
+
+  const explanation = document.createElement("p");
+  explanation.className = "plate-boundary-explanation";
+
+  const boundaryTypes = {
+    divergent: {
+      label: "Divergent",
+      explanation:
+        "The plates move apart. Hot material rises from below, cools, and can form new crust.",
+      drawing: `
+        <svg viewBox="0 0 720 310" role="img" aria-label="Cross section of a divergent plate boundary">
+          <rect x="0" y="190" width="720" height="120" fill="#d58b55"/>
+          <path d="M0 105 L320 105 L350 165 L350 190 L0 190 Z" fill="#647d9b"/>
+          <path d="M720 105 L400 105 L370 165 L370 190 L720 190 Z" fill="#647d9b"/>
+          <path d="M350 265 L350 185 L370 185 L370 265" fill="none" stroke="#e85d45" stroke-width="9" stroke-linecap="round"/>
+          <path d="M350 185 L340 205 M350 185 L360 205" stroke="#e85d45" stroke-width="5" fill="none"/>
+          <path d="M290 135 L190 135 M190 135 L210 122 M190 135 L210 148" stroke="#f4d28b" stroke-width="7" fill="none"/>
+          <path d="M430 135 L530 135 M530 135 L510 122 M530 135 L510 148" stroke="#f4d28b" stroke-width="7" fill="none"/>
+          <text x="180" y="85" text-anchor="middle" fill="currentColor" font-size="19">Plate</text>
+          <text x="540" y="85" text-anchor="middle" fill="currentColor" font-size="19">Plate</text>
+          <text x="360" y="290" text-anchor="middle" fill="#392a25" font-size="17">Rising hot material</text>
+          <text x="360" y="165" text-anchor="middle" fill="currentColor" font-size="15">New crust</text>
+        </svg>`
+    },
+
+    convergent: {
+      label: "Convergent",
+      explanation:
+        "The plates move toward each other. One plate may sink beneath another through subduction, producing trenches, earthquakes, and volcanoes.",
+      drawing: `
+        <svg viewBox="0 0 720 310" role="img" aria-label="Cross section of a convergent plate boundary with subduction">
+          <rect x="0" y="190" width="720" height="120" fill="#d58b55"/>
+          <path d="M0 105 L370 105 L350 155 L300 185 L250 205 L0 205 Z" fill="#647d9b"/>
+          <path d="M720 105 L390 105 L410 160 L440 190 L720 190 Z" fill="#8298ad"/>
+          <path d="M370 105 L390 105 L410 160 L440 190 L420 205 L390 165 Z" fill="#526b87"/>
+          <path d="M320 135 L395 135 M395 135 L375 122 M395 135 L375 148" stroke="#f4d28b" stroke-width="7" fill="none"/>
+          <path d="M460 135 L385 135 M385 135 L405 122 M385 135 L405 148" stroke="#f4d28b" stroke-width="7" fill="none"/>
+          <path d="M515 105 L535 65 L555 105 Z" fill="#9c6553"/>
+          <path d="M535 65 L535 48" stroke="#e85d45" stroke-width="5"/>
+          <text x="180" y="85" text-anchor="middle" fill="currentColor" font-size="19">Oceanic plate</text>
+          <text x="575" y="85" text-anchor="middle" fill="currentColor" font-size="19">Continental plate</text>
+          <text x="340" y="240" text-anchor="middle" fill="currentColor" font-size="17">Subduction</text>
+          <path d="M350 220 L390 185" stroke="currentColor" stroke-width="2" fill="none"/>
+          <text x="535" y="35" text-anchor="middle" fill="currentColor" font-size="15">Volcano</text>
+        </svg>`
+    },
+
+    transform: {
+      label: "Transform",
+      explanation:
+        "The plates slide horizontally past one another. Friction can cause them to become stuck, allowing stress to build until an earthquake occurs.",
+      drawing: `
+        <svg viewBox="0 0 720 310" role="img" aria-label="Cross section of a transform plate boundary">
+          <rect x="0" y="190" width="720" height="120" fill="#d58b55"/>
+          <path d="M0 105 L350 105 L350 190 L0 190 Z" fill="#647d9b"/>
+          <path d="M370 105 L720 105 L720 190 L370 190 Z" fill="#8298ad"/>
+          <path d="M360 95 L360 205" stroke="#e85d45" stroke-width="5" stroke-dasharray="8 7"/>
+          <path d="M180 145 L300 145 M300 145 L280 132 M300 145 L280 158" stroke="#f4d28b" stroke-width="7" fill="none"/>
+          <path d="M540 145 L420 145 M420 145 L440 132 M420 145 L440 158" stroke="#f4d28b" stroke-width="7" fill="none"/>
+          <text x="175" y="85" text-anchor="middle" fill="currentColor" font-size="19">Plate</text>
+          <text x="545" y="85" text-anchor="middle" fill="currentColor" font-size="19">Plate</text>
+          <text x="360" y="240" text-anchor="middle" fill="currentColor" font-size="17">Fault line</text>
+          <path d="M360 220 L360 205" stroke="currentColor" stroke-width="2"/>
+        </svg>`
+    }
+  };
+
+  function showBoundary(type) {
+    const boundary = boundaryTypes[type];
+
+    diagram.innerHTML = boundary.drawing;
+    explanation.textContent = boundary.explanation;
+
+    controls.querySelectorAll("button").forEach(function (button) {
+      const selected = button.dataset.boundary === type;
+      button.classList.toggle("active", selected);
+      button.setAttribute("aria-pressed", String(selected));
     });
+  }
+
+  Object.keys(boundaryTypes).forEach(function (type) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "plate-boundary-button";
+    button.textContent = boundaryTypes[type].label;
+    button.dataset.boundary = type;
+    button.setAttribute("aria-pressed", "false");
+
+    button.addEventListener("click", function () {
+      showBoundary(type);
+    });
+
+    controls.appendChild(button);
+  });
+
+  section.append(
+    heading,
+    description,
+    controls,
+    diagram,
+    explanation
+  );
+
+  showBoundary("divergent");
+
+  return section;
+}
+
+lesson.learn.forEach(function (block) {
+  const section = document.createElement("section");
+  section.className = "learn-block";
+
+  const heading = document.createElement("h3");
+  heading.textContent = block.heading;
+  section.appendChild(heading);
+
+  block.paragraphs.forEach(function (text) {
+    const p = document.createElement("p");
+    p.textContent = text;
+    section.appendChild(p);
+  });
+
+  if (block.example) {
+    const box = document.createElement("div");
+    box.className = "callout";
+    const label = document.createElement("strong");
+    label.textContent = "Example: ";
+    box.append(label, document.createTextNode(block.example));
+    section.appendChild(box);
+  }
+
+  learn.appendChild(section);
+
+  if (
+    key === "6th-science/plate-tectonics-and-earth-structure" &&
+    block.heading === "Divergent and Convergent Boundaries"
+  ) {
+    learn.appendChild(createPlateBoundaryExplorer());
+  }
+});
 
     if (block.example) {
       const box = document.createElement("div");
