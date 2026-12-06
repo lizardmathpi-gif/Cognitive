@@ -93,7 +93,7 @@ lesson.learn.forEach(function (block) {
     key === "6th-science/plate-tectonics-and-earth-structure" &&
     block.heading === "Divergent and Convergent Boundaries"
   ) {
-    learn.appendChild(createPlateBoundaryExplorer());
+    learn.appendChild(window.createPlateBoundaryExplorer());
   }
 });
 
