@@ -24,13 +24,14 @@
       "script.js"
     ],
     "lesson.html": [
-      "store.js",
-      "courses.js",
-      "lessons.js",
-      "progress.js",
-      "lesson.js",
-      "script.js"
-    ],
+  "store.js",
+  "courses.js",
+  "lessons.js",
+  "progress.js",
+  "science-labs.js",
+  "lesson.js",
+  "script.js"
+],
     "math.html": [
       "courses.js",
       "script.js"
