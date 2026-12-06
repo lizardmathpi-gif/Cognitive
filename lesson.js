@@ -220,26 +220,7 @@ lesson.learn.forEach(function (block) {
   }
 });
 
-  if (
-    key === "6th-science/plate-tectonics-and-earth-structure" &&
-    block.heading === "Divergent and Convergent Boundaries"
-  ) {
-    learn.appendChild(createPlateBoundaryExplorer());
-  }
-});
-
-    if (block.example) {
-      const box = document.createElement("div");
-      box.className = "callout";
-      const label = document.createElement("strong");
-      label.textContent = "Example: ";
-      box.append(label, document.createTextNode(block.example));
-      section.appendChild(box);
-    }
-
-    learn.appendChild(section);
-  });
-
+ 
   // ----- Progress bar and summary -----
   function updateProgress() {
     const total = lesson.problems.length;
