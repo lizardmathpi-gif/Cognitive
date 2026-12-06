@@ -92,6 +92,73 @@ function createPlateBoundaryExplorer() {
   const diagram = document.createElement("div");
   diagram.className = "plate-boundary-diagram";
   diagram.setAttribute("data-boundary", "divergent");
+  
+  const simulationControls = document.createElement("div");
+  simulationControls.className = "plate-boundary-simulation-controls";
+
+  let isPlaying = true;
+  let playbackSpeed = 1;
+
+  const playButton = document.createElement("button");
+  playButton.type = "button";
+  playButton.className = "plate-boundary-play";
+  playButton.textContent = "Ⅱ Pause";
+  playButton.setAttribute("aria-label", "Pause simulation");
+
+  const speedLabel = document.createElement("label");
+  speedLabel.className = "plate-boundary-speed-label";
+  speedLabel.textContent = "Speed";
+
+  const speedSelect = document.createElement("select");
+  speedSelect.className = "plate-boundary-speed";
+  speedSelect.setAttribute("aria-label", "Simulation speed");
+
+  [
+    { label: "0.5×", value: "0.5" },
+    { label: "1×", value: "1" },
+    { label: "2×", value: "2" }
+  ].forEach(function (speed) {
+    const option = document.createElement("option");
+    option.value = speed.value;
+    option.textContent = speed.label;
+    if (speed.value === "1") option.selected = true;
+    speedSelect.appendChild(option);
+  });
+
+  speedLabel.appendChild(speedSelect);
+  simulationControls.append(playButton, speedLabel);
+
+  playButton.addEventListener("click", function () {
+    isPlaying = !isPlaying;
+
+    const svg = diagram.querySelector("svg");
+    if (!svg) return;
+
+    if (isPlaying) {
+      svg.unpauseAnimations();
+      playButton.textContent = "Ⅱ Pause";
+      playButton.setAttribute("aria-label", "Pause simulation");
+    } else {
+      svg.pauseAnimations();
+      playButton.textContent = "▶ Play";
+      playButton.setAttribute("aria-label", "Play simulation");
+    }
+  });
+
+  speedSelect.addEventListener("change", function () {
+    playbackSpeed = Number(speedSelect.value);
+
+    diagram.querySelectorAll("animateTransform").forEach(function (animation) {
+      animation.setAttribute("dur", (2.5 / playbackSpeed) + "s");
+      animation.beginElement();
+    });
+
+    const svg = diagram.querySelector("svg");
+    if (svg && !isPlaying) {
+      svg.pauseAnimations();
+    }
+  });
+
 
   const explanation = document.createElement("div");
   explanation.className = "plate-boundary-explanation";
