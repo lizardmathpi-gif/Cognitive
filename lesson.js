@@ -363,7 +363,10 @@ function initializeScienceStepper() {
     steps.forEach(function (step, stepIndex) {
       step.element.hidden = stepIndex !== currentStep;
     });
-
+lessonBody.classList.toggle(
+  "is-practicing",
+  steps[currentStep].type === "problem"
+);
     if (practiceHeading) {
       practiceHeading.hidden =
         steps[currentStep].type !== "problem";
