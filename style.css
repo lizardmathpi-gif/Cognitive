@@ -2076,7 +2076,6 @@ html[data-motion="reduce"] *::after {
 }
 
 .science-stepper .practice-intro p {
-  max-width:  thirty;
   max-width: 32rem;
   margin: 0;
   color: var(--muted);
@@ -2100,4 +2099,54 @@ html[data-motion="reduce"] *::after {
     min-height: 220px;
     padding: 2rem 1rem;
   }
+}
+
+/* ---------- Focused science practice mode ---------- */
+
+.science-stepper.is-practicing {
+  border-color: var(--blue);
+}
+
+.science-stepper.is-practicing .problem {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.science-stepper.is-practicing .problem-number {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--blue);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+.science-stepper.is-practicing .problem-question {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+  line-height: 1.5;
+  font-weight: 650;
+}
+
+.science-stepper.is-practicing .options {
+  gap: 0.75rem;
+}
+
+.science-stepper.is-practicing .option {
+  padding: 1rem 1.1rem;
+  border-radius: 0.8rem;
+  font-size: 1rem;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.science-stepper.is-practicing .option:hover:not(:disabled) {
+  border-color: var(--blue);
+}
+
+.science-stepper.is-practicing .feedback {
+  margin-top: 1.25rem;
+  line-height: 1.6;
 }
