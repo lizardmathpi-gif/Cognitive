@@ -85,7 +85,7 @@ const scripts = pageScripts[page];
     for (const source of scripts) {
       await new Promise(function (resolve, reject) {
         const script = document.createElement("script");
-        script.src = source;
+        script.src = source + "?v=" + Date.now();
         script.onload = resolve;
         script.onerror = function () {
           reject(new Error("Could not load " + source));
