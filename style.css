@@ -2249,3 +2249,270 @@ html[data-motion="reduce"] *::after {
     width: 100%;
   }
 }
+
+/* ---------- Plate Boundary Lab: refined design and animation ---------- */
+
+.plate-boundary-explorer {
+  padding: 1.5rem;
+  margin: 1.75rem 0;
+  border: 1px solid var(--border);
+  border-radius: 1.15rem;
+  background: var(--surface);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.07);
+}
+
+.plate-boundary-header {
+  margin-bottom: 1.25rem;
+}
+
+.plate-boundary-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  color: var(--blue);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.plate-boundary-header h3 {
+  margin: 0 0 0.35rem;
+  color: var(--text);
+  font-size: 1.4rem;
+  letter-spacing: -0.025em;
+}
+
+.plate-boundary-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.plate-boundary-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  padding: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--surface-alt);
+}
+
+.plate-boundary-button {
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.plate-boundary-button:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.plate-boundary-button.active {
+  color: var(--blue);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.08);
+}
+
+.plate-boundary-button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.plate-boundary-diagram {
+  overflow: hidden;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background:
+    radial-gradient(ellipse at 50% 100%, var(--blue-soft), transparent 70%),
+    var(--surface-alt);
+}
+
+.plate-boundary-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.plate-boundary-diagram .pb-label {
+  fill: var(--text);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.plate-boundary-diagram .pb-small-label {
+  fill: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+.plate-boundary-diagram .pb-mantle-label {
+  fill: #492c25;
+  font-size: 14px;
+}
+
+.plate-boundary-diagram .pb-arrow {
+  fill: none;
+  stroke: #f5d49a;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.plate-boundary-explanation {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--surface-alt);
+}
+
+.plate-boundary-explanation h4 {
+  margin: 0 0 0.4rem;
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+.plate-boundary-explanation p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.plate-boundary-key-idea {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  color: var(--blue);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+/* Divergent: plates slowly separate */
+.plate-boundary-diagram[data-boundary="divergent"] .pb-left {
+  animation: pb-diverge-left 3s ease-in-out infinite alternate;
+}
+
+.plate-boundary-diagram[data-boundary="divergent"] .pb-right {
+  animation: pb-diverge-right 3s ease-in-out infinite alternate;
+}
+
+.plate-boundary-diagram[data-boundary="divergent"] .pb-magma {
+  stroke-dasharray: 12 9;
+  animation: pb-magma-rise 1.5s linear infinite;
+}
+
+/* Convergent: plates approach one another */
+.plate-boundary-diagram[data-boundary="convergent"] .pb-left {
+  animation: pb-converge-left 3s ease-in-out infinite alternate;
+}
+
+.plate-boundary-diagram[data-boundary="convergent"] .pb-right {
+  animation: pb-converge-right 3s ease-in-out infinite alternate;
+}
+
+.plate-boundary-diagram[data-boundary="convergent"] .pb-subducting {
+  animation: pb-subduction 3s ease-in-out infinite alternate;
+}
+
+.plate-boundary-diagram[data-boundary="convergent"] .pb-smoke {
+  animation: pb-smoke 2s ease-in-out infinite alternate;
+}
+
+/* Transform: plates slide in opposite directions */
+.plate-boundary-diagram[data-boundary="transform"] .pb-left {
+  animation: pb-transform-left 2.5s ease-in-out infinite alternate;
+}
+
+.plate-boundary-diagram[data-boundary="transform"] .pb-right {
+  animation: pb-transform-right 2.5s ease-in-out infinite alternate;
+}
+
+.plate-boundary-diagram[data-boundary="transform"] .pb-quake {
+  animation: pb-earthquake 1.5s ease-in-out infinite;
+}
+
+@keyframes pb-diverge-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-13px); }
+}
+
+@keyframes pb-diverge-right {
+  from { transform: translateX(0); }
+  to { transform: translateX(13px); }
+}
+
+@keyframes pb-converge-left {
+  from { transform: translateX(-8px); }
+  to { transform: translateX(8px); }
+}
+
+@keyframes pb-converge-right {
+  from { transform: translateX(8px); }
+  to { transform: translateX(-8px); }
+}
+
+@keyframes pb-subduction {
+  from { transform: translateY(0); }
+  to { transform: translateY(8px); }
+}
+
+@keyframes pb-smoke {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+@keyframes pb-transform-left {
+  from { transform: translate(-5px, 0); }
+  to { transform: translate(5px, 0); }
+}
+
+@keyframes pb-transform-right {
+  from { transform: translate(5px, 0); }
+  to { transform: translate(-5px, 0); }
+}
+
+@keyframes pb-magma-rise {
+  to { stroke-dashoffset: -42; }
+}
+
+@keyframes pb-earthquake {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate-boundary-diagram *,
+  .plate-boundary-button {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .plate-boundary-explorer {
+    padding: 1rem;
+  }
+
+  .plate-boundary-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .plate-boundary-diagram {
+    padding: 0.25rem;
+  }
+}
+
