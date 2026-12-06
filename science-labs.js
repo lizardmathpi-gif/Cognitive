@@ -300,5 +300,5 @@ if (svg) {
   showBoundary("divergent");
 
   return section;
-}
+};
 
