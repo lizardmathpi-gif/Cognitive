@@ -194,7 +194,30 @@ function initializeScienceStepper() {
     });
   });
 
-  Array.from(problemsEl.children).forEach(function (element, index) {
+    // Practice introduction screen.
+  const practiceIntro = document.createElement("section");
+  practiceIntro.className = "practice-intro";
+
+  const introTitle = document.createElement("h3");
+  introTitle.textContent = "Ready to practice?";
+
+  const introText = document.createElement("p");
+  introText.textContent =
+    "Test what you've learned with " +
+    problemsEl.querySelectorAll(".problem").length +
+    " questions. Answer each question correctly to continue.";
+
+  practiceIntro.append(introTitle, introText);
+  problemsEl.appendChild(practiceIntro);
+
+  steps.push({
+    element: practiceIntro,
+    type: "practice-intro",
+    title: "Practice"
+  });
+
+  // Add the individual questions after the introduction.
+  Array.from(problemsEl.querySelectorAll(".problem")).forEach(function (element, index) {
     steps.push({
       element: element,
       type: "problem",
@@ -322,8 +345,12 @@ function initializeScienceStepper() {
 
     previousButton.disabled = currentStep === 0;
     nextButton.disabled = currentStep === steps.length - 1;
-    nextButton.textContent =
-      currentStep === steps.length - 1 ? "Finished" : "Next →";
+        if (step.type === "practice-intro") {
+      nextButton.textContent = "Start practice →";
+    } else {
+      nextButton.textContent =
+        currentStep === steps.length - 1 ? "Finished" : "Next →";
+    }
   }
 
   function showStep(index) {
