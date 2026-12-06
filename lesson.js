@@ -309,13 +309,22 @@ const svgNS = "http://www.w3.org/2000/svg";
 const motion = plateMotion[type];
 
 diagram.querySelectorAll(".pb-left, .pb-right").forEach(function (plate) {
+  const svg = diagram.querySelector("svg");
+
+if (svg) {
+  if (isPlaying) {
+    svg.unpauseAnimations();
+  } else {
+    svg.pauseAnimations();
+  }
+}
   const animation = document.createElementNS(svgNS, "animateTransform");
   animation.setAttribute("attributeName", "transform");
   animation.setAttribute("type", "translate");
   animation.setAttribute("values", plate.classList.contains("pb-left")
     ? motion.left
     : motion.right);
-  animation.setAttribute("dur", "2.5s");
+  animation.setAttribute("dur", (2.5 / playbackSpeed) + "s");
   animation.setAttribute("repeatCount", "indefinite");
   animation.setAttribute("begin", "0s");
   plate.appendChild(animation);
@@ -347,7 +356,13 @@ diagram.querySelectorAll(".pb-left, .pb-right").forEach(function (plate) {
     controls.appendChild(button);
   });
 
-  section.append(header, controls, diagram, explanation);
+  section.append(
+  header,
+  controls,
+  simulationControls,
+  diagram,
+  explanation
+);
   showBoundary("divergent");
 
   return section;
