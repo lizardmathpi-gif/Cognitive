@@ -351,8 +351,9 @@ function initializeScienceStepper() {
 } else {
   nextButton.textContent =
     currentStep === steps.length - 1 ? "Finished" : "Next →";
-  nextButton.classList.remove("is-primary");
+    nextButton.classList.remove("is-primary");
 }
+  }
 
   function showStep(index) {
     currentStep = Math.max(
