@@ -2515,4 +2515,32 @@ html[data-motion="reduce"] *::after {
     padding: 0.25rem;
   }
 }
+/* Plate boundary diagram: stronger label contrast */
+.plate-boundary-diagram .pb-label {
+  fill: #17243b !important;
+  stroke: #f4f6fa;
+  stroke-width: 4px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
 
+.plate-boundary-diagram .pb-small-label {
+  fill: #ffffff !important;
+  stroke: #26364d;
+  stroke-width: 3px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+
+.plate-boundary-diagram .pb-mantle-label {
+  fill: #3b2119 !important;
+  stroke: #f4c9a8;
+  stroke-width: 3px;
+  paint-order: stroke;
+}
+
+/* Use the SVG animations instead of CSS transforms on the plates */
+.plate-boundary-diagram .pb-left,
+.plate-boundary-diagram .pb-right {
+  animation: none !important;
+}
