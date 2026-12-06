@@ -222,6 +222,37 @@ function createPlateBoundaryExplorer() {
 
     diagram.dataset.boundary = type;
     diagram.innerHTML = boundary.diagram;
+    // Add native SVG movement animations to the plates.
+const plateMotion = {
+  divergent: {
+    left: "0 0; -14 0; 0 0",
+    right: "0 0; 14 0; 0 0"
+  },
+  convergent: {
+    left: "0 0; 12 0; 0 0",
+    right: "0 0; -12 0; 0 0"
+  },
+  transform: {
+    left: "0 0; 0 -12; 0 0",
+    right: "0 0; 0 12; 0 0"
+  }
+};
+
+const svgNS = "http://www.w3.org/2000/svg";
+const motion = plateMotion[type];
+
+diagram.querySelectorAll(".pb-left, .pb-right").forEach(function (plate) {
+  const animation = document.createElementNS(svgNS, "animateTransform");
+  animation.setAttribute("attributeName", "transform");
+  animation.setAttribute("type", "translate");
+  animation.setAttribute("values", plate.classList.contains("pb-left")
+    ? motion.left
+    : motion.right);
+  animation.setAttribute("dur", "2.5s");
+  animation.setAttribute("repeatCount", "indefinite");
+  animation.setAttribute("begin", "0s");
+  plate.appendChild(animation);
+});
 
     explanationTitle.textContent = boundary.title;
     explanationText.textContent = boundary.explanation;
