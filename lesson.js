@@ -201,17 +201,6 @@ lesson.learn.forEach(function (block) {
     section.appendChild(p);
   });
 
-  if (block.example) {
-    const box = document.createElement("div");
-    box.className = "callout";
-    const label = document.createElement("strong");
-    label.textContent = "Example: ";
-    box.append(label, document.createTextNode(block.example));
-    section.appendChild(box);
-  }
-
-  learn.appendChild(section);
-
   if (
     key === "6th-science/plate-tectonics-and-earth-structure" &&
     block.heading === "Divergent and Convergent Boundaries"
