@@ -194,7 +194,7 @@ window.createPlateBoundaryExplorer = function () {
       explanation:
         "Two plates slide horizontally past one another. Friction can cause their edges to lock together. As the plates keep trying to move, stress builds until the rocks suddenly slip, releasing energy as an earthquake.",
       keyIdea: "Plates slide sideways · Earthquakes can occur",
-      diagram: `
+      
         
 diagram: `
   <svg viewBox="0 0 720 340" role="img" aria-label="Angled block diagram of a transform boundary. Two tectonic plates slide in opposite directions along a fault.">
