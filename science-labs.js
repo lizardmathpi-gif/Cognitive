@@ -170,6 +170,14 @@ window.createPlateBoundaryExplorer = function () {
   stroke-linecap="round"
   stroke-dasharray="12 9"
 />
+<circle class="pb-magma-particle particle-one"
+  cx="360" cy="260" r="5" fill="#ffd08a"/>
+
+<circle class="pb-magma-particle particle-two"
+  cx="360" cy="260" r="4" fill="#ffd08a"/>
+
+<circle class="pb-magma-particle particle-three"
+  cx="360" cy="260" r="3" fill="#ffd08a"/>
           <path d="M345 205 L360 188 L375 205" fill="none" stroke="#f16d4c" stroke-width="5" stroke-linecap="round"/>
 
           <path d="M270 75 L190 75 M190 75 L210 62 M190 75 L210 88" class="pb-arrow"/>
