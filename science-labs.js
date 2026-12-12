@@ -238,11 +238,11 @@ diagram: `
       fill="none" stroke="#e6a16e" stroke-width="8"
       stroke-linecap="round" stroke-dasharray="5 8"/>
 
-    <!-- Opposing lateral movement arrows -->
-    <path d="M145 105 L255 105 M255 105 L235 93 M255 105 L235 117"
-      class="pb-arrow"/>
-    <path d="M575 105 L465 105 M465 105 L485 93 M465 105 L485 117"
-      class="pb-arrow"/>
+    <!-- Opposing arrows parallel to the fault -->
+<path d="M250 115 L190 75 M190 75 L212 78 M190 75 L198 96"
+  class="pb-arrow"/>
+<path d="M470 75 L530 115 M530 115 L508 112 M530 115 L522 94"
+  class="pb-arrow"/>
 
     <!-- Earthquake indicator -->
     <g class="pb-quake">
