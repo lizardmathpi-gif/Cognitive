@@ -2353,6 +2353,12 @@ html[data-motion="reduce"] *::after {
   0%, 100% { opacity: 0.4; }
   50% { opacity: 1; }
 }
+/* Pause all CSS-based effects when the simulation is paused */
+.plate-boundary-diagram.is-paused *,
+.plate-boundary-diagram.is-paused *::before,
+.plate-boundary-diagram.is-paused *::after {
+  animation-play-state: paused !important;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .plate-boundary-diagram *,
