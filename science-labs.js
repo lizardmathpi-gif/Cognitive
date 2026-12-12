@@ -154,7 +154,13 @@ window.createPlateBoundaryExplorer = function () {
             <path d="M720 115 L405 115" stroke="#a9bfd2" stroke-width="5"/>
           </g>
 
-          <path d="M345 190 Q360 165 375 190" fill="none" stroke="#f5d49a" stroke-width="8"/>
+         <!-- Newly formed oceanic crust at the spreading ridge -->
+<path
+  d="M345 190 Q360 158 375 190 Z"
+  fill="#d9a77d"
+  stroke="#f5d49a"
+  stroke-width="3"
+/>
           <path class="pb-magma" d="M360 285 C340 255 380 235 360 205" fill="none" stroke="#f16d4c" stroke-width="11" stroke-linecap="round"/>
           <path d="M345 205 L360 188 L375 205" fill="none" stroke="#f16d4c" stroke-width="5" stroke-linecap="round"/>
 
@@ -163,7 +169,7 @@ window.createPlateBoundaryExplorer = function () {
 
           <text x="175" y="48" text-anchor="middle" class="pb-label">PLATE</text>
           <text x="545" y="48" text-anchor="middle" class="pb-label">PLATE</text>
-          <text x="360" y="155" text-anchor="middle" class="pb-small-label">NEW CRUST</text>
+          <text x="360" y="145" text-anchor="middle" class="pb-small-label">NEW CRUST</text>
           <text x="360" y="285" text-anchor="middle" class="pb-small-label">RISING MAGMA</text>
         </svg>`
     },
