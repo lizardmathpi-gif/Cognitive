@@ -2309,13 +2309,6 @@ html[data-motion="reduce"] *::after {
 }
 
 /* Divergent: plates slowly separate */
-.plate-boundary-diagram[data-boundary="divergent"] .pb-left {
-  animation: pb-diverge-left 3s ease-in-out infinite alternate;
-}
-
-.plate-boundary-diagram[data-boundary="divergent"] .pb-right {
-  animation: pb-diverge-right 3s ease-in-out infinite alternate;
-}
 
 .plate-boundary-diagram[data-boundary="divergent"] .pb-magma {
   stroke-dasharray: 12 9;
@@ -2323,13 +2316,7 @@ html[data-motion="reduce"] *::after {
 }
 
 /* Convergent: plates approach one another */
-.plate-boundary-diagram[data-boundary="convergent"] .pb-left {
-  animation: pb-converge-left 3s ease-in-out infinite alternate;
-}
 
-.plate-boundary-diagram[data-boundary="convergent"] .pb-right {
-  animation: pb-converge-right 3s ease-in-out infinite alternate;
-}
 
 .plate-boundary-diagram[data-boundary="convergent"] .pb-subducting {
   animation: pb-subduction 3s ease-in-out infinite alternate;
@@ -2340,37 +2327,12 @@ html[data-motion="reduce"] *::after {
 }
 
 /* Transform: plates slide in opposite directions */
-.plate-boundary-diagram[data-boundary="transform"] .pb-left {
-  animation: pb-transform-left 2.5s ease-in-out infinite alternate;
-}
 
-.plate-boundary-diagram[data-boundary="transform"] .pb-right {
-  animation: pb-transform-right 2.5s ease-in-out infinite alternate;
-}
 
 .plate-boundary-diagram[data-boundary="transform"] .pb-quake {
   animation: pb-earthquake 1.5s ease-in-out infinite;
 }
 
-@keyframes pb-diverge-left {
-  from { transform: translateX(0); }
-  to { transform: translateX(-13px); }
-}
-
-@keyframes pb-diverge-right {
-  from { transform: translateX(0); }
-  to { transform: translateX(13px); }
-}
-
-@keyframes pb-converge-left {
-  from { transform: translateX(-8px); }
-  to { transform: translateX(8px); }
-}
-
-@keyframes pb-converge-right {
-  from { transform: translateX(8px); }
-  to { transform: translateX(-8px); }
-}
 
 @keyframes pb-subduction {
   from { transform: translateY(0); }
@@ -2382,15 +2344,6 @@ html[data-motion="reduce"] *::after {
   to { opacity: 1; }
 }
 
-@keyframes pb-transform-left {
-  from { transform: translate(-5px, 0); }
-  to { transform: translate(5px, 0); }
-}
-
-@keyframes pb-transform-right {
-  from { transform: translate(5px, 0); }
-  to { transform: translate(-5px, 0); }
-}
 
 @keyframes pb-magma-rise {
   to { stroke-dashoffset: -42; }
@@ -2446,8 +2399,4 @@ html[data-motion="reduce"] *::after {
   paint-order: stroke;
 }
 
-/* Use the SVG animations instead of CSS transforms on the plates */
-.plate-boundary-diagram .pb-left,
-.plate-boundary-diagram .pb-right {
-  animation: none !important;
-}
+
