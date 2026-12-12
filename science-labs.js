@@ -65,23 +65,33 @@ window.createPlateBoundaryExplorer = function () {
  playButton.addEventListener("click", function () {
   isPlaying = !isPlaying;
 
+  // Pause or resume all CSS animations inside the diagram.
+  diagram.getAnimations({ subtree: true }).forEach(function (animation) {
+    if (isPlaying) {
+      animation.play();
+    } else {
+      animation.pause();
+    }
+  });
+
+  // Pause or resume SVG animations.
   const svg = diagram.querySelector("svg");
 
-  if (isPlaying) {
-    diagram.classList.remove("is-paused");
-
-    if (svg) svg.unpauseAnimations();
-
-    playButton.textContent = "Ⅱ Pause";
-    playButton.setAttribute("aria-label", "Pause simulation");
-  } else {
-    diagram.classList.add("is-paused");
-
-    if (svg) svg.pauseAnimations();
-
-    playButton.textContent = "▶ Play";
-    playButton.setAttribute("aria-label", "Play simulation");
+  if (svg) {
+    if (isPlaying) {
+      svg.unpauseAnimations();
+    } else {
+      svg.pauseAnimations();
+    }
   }
+
+  diagram.classList.toggle("is-paused", !isPlaying);
+
+  playButton.textContent = isPlaying ? "Ⅱ Pause" : "▶ Play";
+  playButton.setAttribute(
+    "aria-label",
+    isPlaying ? "Pause simulation" : "Play simulation"
+  );
 });
 
   speedSelect.addEventListener("change", function () {
