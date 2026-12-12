@@ -282,9 +282,9 @@ const plateMotion = {
     right: "0 0; -12 0"
   },
   transform: {
-    left: "0 0; 0 -12",
-    right: "0 0; 0 12"
-  }
+  left: "0 0; -8 6",
+  right: "0 0; 8 -6"
+}
 };
 
 const svgNS = "http://www.w3.org/2000/svg";
