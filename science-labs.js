@@ -94,19 +94,27 @@ window.createPlateBoundaryExplorer = function () {
   );
 });
 
-  speedSelect.addEventListener("change", function () {
-    playbackSpeed = Number(speedSelect.value);
+ speedSelect.addEventListener("change", function () {
+  playbackSpeed = Number(speedSelect.value);
 
-    diagram.querySelectorAll("animateTransform").forEach(function (animation) {
-      animation.setAttribute("dur", (2.5 / playbackSpeed) + "s");
-      animation.beginElement();
-    });
-
-    const svg = diagram.querySelector("svg");
-    if (svg && !isPlaying) {
-      svg.pauseAnimations();
-    }
+  // Update the speed of all CSS animations.
+  diagram.getAnimations({ subtree: true }).forEach(function (animation) {
+    animation.playbackRate = playbackSpeed;
   });
+
+  // Update the SVG plate movement.
+  diagram.querySelectorAll("animateTransform").forEach(function (animation) {
+    animation.setAttribute("dur", (2.5 / playbackSpeed) + "s");
+    animation.beginElement();
+  });
+
+  // Preserve the paused state.
+  const svg = diagram.querySelector("svg");
+
+  if (svg && !isPlaying) {
+    svg.pauseAnimations();
+  }
+});
 
 
   const explanation = document.createElement("div");
