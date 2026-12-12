@@ -161,7 +161,15 @@ window.createPlateBoundaryExplorer = function () {
   stroke="#f5d49a"
   stroke-width="3"
 />
-          <path class="pb-magma" d="M360 285 C340 255 380 235 360 205" fill="none" stroke="#f16d4c" stroke-width="11" stroke-linecap="round"/>
+          <path class="pb-magma" d="M360 285 <path
+  class="pb-magma"
+  d="M360 285 C340 255 380 235 360 205"
+  fill="none"
+  stroke="#ff754f"
+  stroke-width="13"
+  stroke-linecap="round"
+  stroke-dasharray="12 9"
+/>
           <path d="M345 205 L360 188 L375 205" fill="none" stroke="#f16d4c" stroke-width="5" stroke-linecap="round"/>
 
           <path d="M270 75 L190 75 M190 75 L210 62 M190 75 L210 88" class="pb-arrow"/>
