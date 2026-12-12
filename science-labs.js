@@ -281,6 +281,9 @@ diagram: `
 
     diagram.dataset.boundary = type;
     diagram.innerHTML = boundary.diagram;
+    if (!isPlaying) {
+  diagram.classList.add("is-paused");
+}
     // Add native SVG movement animations to the plates.
 const plateMotion = {
   divergent: {
