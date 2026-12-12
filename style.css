@@ -2307,8 +2307,40 @@ html[data-motion="reduce"] *::after {
   font-size: 0.85rem;
   font-weight: 800;
 }
-/* Magma particles rise through the spreading center */
+/* Magma particles rising through the spreading center */
+.plate-boundary-diagram[data-boundary="divergent"] .pb-magma-particle {
+  animation: pb-magma-particle-rise 1.8s ease-in infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
 
+.plate-boundary-diagram[data-boundary="divergent"] .particle-two {
+  animation-delay: -0.6s;
+}
+
+.plate-boundary-diagram[data-boundary="divergent"] .particle-three {
+  animation-delay: -1.2s;
+}
+
+@keyframes pb-magma-particle-rise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-55px);
+    opacity: 0;
+  }
+}
+/* Divergent: plates slowly separate */
+
+.plate-boundary-diagram[data-boundary="divergent"] .pb-magma {
+  stroke-dasharray: 12 9;
+  animation: pb-magma-rise 1.5s linear infinite;
+}
 
 /* Convergent: plates approach one another */
 
