@@ -62,22 +62,27 @@ window.createPlateBoundaryExplorer = function () {
   speedLabel.appendChild(speedSelect);
   simulationControls.append(playButton, speedLabel);
 
-  playButton.addEventListener("click", function () {
-    isPlaying = !isPlaying;
+ playButton.addEventListener("click", function () {
+  isPlaying = !isPlaying;
 
-    const svg = diagram.querySelector("svg");
-    if (!svg) return;
+  const svg = diagram.querySelector("svg");
 
-    if (isPlaying) {
-      svg.unpauseAnimations();
-      playButton.textContent = "Ⅱ Pause";
-      playButton.setAttribute("aria-label", "Pause simulation");
-    } else {
-      svg.pauseAnimations();
-      playButton.textContent = "▶ Play";
-      playButton.setAttribute("aria-label", "Play simulation");
-    }
-  });
+  if (isPlaying) {
+    diagram.classList.remove("is-paused");
+
+    if (svg) svg.unpauseAnimations();
+
+    playButton.textContent = "Ⅱ Pause";
+    playButton.setAttribute("aria-label", "Pause simulation");
+  } else {
+    diagram.classList.add("is-paused");
+
+    if (svg) svg.pauseAnimations();
+
+    playButton.textContent = "▶ Play";
+    playButton.setAttribute("aria-label", "Play simulation");
+  }
+});
 
   speedSelect.addEventListener("change", function () {
     playbackSpeed = Number(speedSelect.value);
