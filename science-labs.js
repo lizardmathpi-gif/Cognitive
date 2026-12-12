@@ -195,30 +195,73 @@ window.createPlateBoundaryExplorer = function () {
         "Two plates slide horizontally past one another. Friction can cause their edges to lock together. As the plates keep trying to move, stress builds until the rocks suddenly slip, releasing energy as an earthquake.",
       keyIdea: "Plates slide sideways · Earthquakes can occur",
       diagram: `
-        <svg viewBox="0 0 720 340" role="img" aria-label="Animated transform boundary. Two tectonic plates slide horizontally past each other along a fault.">
-          <rect x="0" y="190" width="720" height="150" fill="#c47b58"/>
-          <text x="360" y="315" text-anchor="middle" class="pb-label pb-mantle-label">MANTLE</text>
+        
+diagram: `
+  <svg viewBox="0 0 720 340" role="img" aria-label="Angled block diagram of a transform boundary. Two tectonic plates slide in opposite directions along a fault.">
+    <defs>
+      <linearGradient id="pb-transform-top-left" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#91abc2"/>
+        <stop offset="100%" stop-color="#607e9b"/>
+      </linearGradient>
+      <linearGradient id="pb-transform-top-right" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#a2b8ca"/>
+        <stop offset="100%" stop-color="#718ba5"/>
+      </linearGradient>
+    </defs>
 
-          <g class="pb-plate pb-left">
-            <path d="M0 115 L350 115 L350 190 L0 190 Z" fill="#718da9"/>
-            <path d="M0 115 L350 115" stroke="#a9bfd2" stroke-width="5"/>
-          </g>
+    <!-- Mantle background -->
+    <rect x="0" y="215" width="720" height="125" fill="#c47b58"/>
+    <text x="360" y="320" text-anchor="middle" class="pb-label pb-mantle-label">MANTLE</text>
 
-          <g class="pb-plate pb-right">
-            <path d="M370 115 L720 115 L720 190 L370 190 Z" fill="#829caf"/>
-            <path d="M370 115 L720 115" stroke="#b7c9d8" stroke-width="5"/>
-          </g>
+    <!-- Left plate: front and side faces -->
+    <g class="pb-plate pb-left">
+      <path d="M55 125 L345 125 L390 185 L390 225 L100 225 L55 165 Z"
+        fill="#4d6884"/>
+      <path d="M55 75 L345 75 L390 135 L100 135 Z"
+        fill="url(#pb-transform-top-left)"
+        stroke="#b8cbd9" stroke-width="3"/>
+      <path d="M55 75 L55 125 L345 125 L345 75"
+        fill="#7894ad" opacity="0.55"/>
+    </g>
 
-          <path d="M360 105 L360 205" stroke="#f17a59" stroke-width="5" stroke-dasharray="8 8"/>
-          <path d="M165 145 L290 145 M290 145 L270 132 M290 145 L270 158" class="pb-arrow"/>
-          <path d="M555 165 L430 165 M430 165 L450 152 M430 165 L450 178" class="pb-arrow"/>
+    <!-- Right plate: front and side faces -->
+    <g class="pb-plate pb-right">
+      <path d="M390 185 L435 125 L665 125 L620 225 L390 225 Z"
+        fill="#536f89"/>
+      <path d="M390 135 L435 75 L665 75 L620 135 Z"
+        fill="url(#pb-transform-top-right)"
+        stroke="#c1d0dc" stroke-width="3"/>
+    </g>
 
-          <path class="pb-quake" d="M360 125 L350 145 L368 145 L352 170 L370 170 L360 190" fill="none" stroke="#f6d28d" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Fault zone -->
+    <path d="M345 75 L390 135 L390 225"
+      fill="none" stroke="#e6a16e" stroke-width="8"
+      stroke-linecap="round" stroke-dasharray="5 8"/>
 
-          <text x="175" y="75" text-anchor="middle" class="pb-label">PLATE</text>
-          <text x="545" y="75" text-anchor="middle" class="pb-label">PLATE</text>
-          <text x="360" y="240" text-anchor="middle" class="pb-small-label">FAULT LINE</text>
-        </svg>`
+    <!-- Opposing lateral movement arrows -->
+    <path d="M145 105 L255 105 M255 105 L235 93 M255 105 L235 117"
+      class="pb-arrow"/>
+    <path d="M575 105 L465 105 M465 105 L485 93 M465 105 L485 117"
+      class="pb-arrow"/>
+
+    <!-- Earthquake indicator -->
+    <g class="pb-quake">
+      <circle cx="390" cy="155" r="23"
+        fill="none" stroke="#f6d28d" stroke-width="3" opacity="0.8"/>
+      <circle cx="390" cy="155" r="39"
+        fill="none" stroke="#f6d28d" stroke-width="2" opacity="0.5"/>
+    </g>
+
+    <!-- Labels -->
+    <text x="195" y="55" text-anchor="middle" class="pb-label">PLATE A</text>
+    <text x="535" y="55" text-anchor="middle" class="pb-label">PLATE B</text>
+
+    <rect x="310" y="245" width="160" height="30" rx="15"
+      fill="#f4d6b8" stroke="#a75b40" stroke-width="1.5"/>
+    <text x="390" y="265" text-anchor="middle"
+      fill="#593323" font-size="13" font-weight="800">FAULT ZONE</text>
+  </svg>`
+
     }
   };
 
