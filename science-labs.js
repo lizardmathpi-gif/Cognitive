@@ -264,7 +264,7 @@ if (svg) {
     ? motion.left
     : motion.right);
   animation.setAttribute("dur", (2.5 / playbackSpeed) + "s");
-  animation.setAttribute("repeatCount", "indefinite");
+  animation.setAttribute("repeatCount", "1");
   animation.setAttribute("begin", "0s");
   plate.appendChild(animation);
 });
