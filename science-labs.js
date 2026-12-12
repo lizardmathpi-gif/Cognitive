@@ -282,8 +282,8 @@ const plateMotion = {
     right: "0 0; -12 0"
   },
   transform: {
-  left: "0 0; -8 6",
-  right: "0 0; 8 -6"
+  left: "0 0; -8 -10",
+  right: "0 0; 8 10"
 }
 };
 
