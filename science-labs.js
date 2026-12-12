@@ -231,16 +231,16 @@ window.createPlateBoundaryExplorer = function () {
     // Add native SVG movement animations to the plates.
 const plateMotion = {
   divergent: {
-    left: "0 0; -14 0; 0 0",
-    right: "0 0; 14 0; 0 0"
+    left: "0 0; -14 0",
+    right: "0 0; 14 0"
   },
   convergent: {
-    left: "0 0; 12 0; 0 0",
-    right: "0 0; -12 0; 0 0"
+    left: "0 0; 12 0",
+    right: "0 0; -12 0"
   },
   transform: {
-    left: "0 0; 0 -12; 0 0",
-    right: "0 0; 0 12; 0 0"
+    left: "0 0; 0 -12",
+    right: "0 0; 0 12"
   }
 };
 
