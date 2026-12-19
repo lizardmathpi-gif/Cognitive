@@ -1,17 +1,4 @@
 /* ---------- Colors in one place ---------- */
-:root {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-alt: #f6f8fb;
-  --border: #e3e8f0;
-  --text: #101c3a;
-  --muted: #5b6578;
-  --navy: #1e3f7a;
-  --blue: #1f5fc4;
-  --blue-dark: #174a9c;
-  --hover: #eaeff7;
-  --blue-soft: #e8f0fc;
-}
 
 /* ---------- Page basics ---------- */
 body {
