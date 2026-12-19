@@ -67,18 +67,33 @@
         list.innerHTML = "";
 
     // Render courses grouped into units (used by 6th Grade Science).
+        // Render 6th Grade Science as collapsible units.
     if (Array.isArray(course.units)) {
       let courseNumber = 0;
 
       course.units.forEach(function (unit) {
-        const heading = document.createElement("li");
-        heading.className = "unit-heading";
+        const section = document.createElement("li");
+        section.className = "unit-section";
 
-        const headingText = document.createElement("h2");
+        const details = document.createElement("details");
+        details.className = "unit-details";
+
+        const heading = document.createElement("summary");
+        heading.className = "unit-summary";
+
+        const headingText = document.createElement("span");
+        headingText.className = "unit-title";
         headingText.textContent = unit.name;
 
-        heading.appendChild(headingText);
-        list.appendChild(heading);
+        const arrow = document.createElement("span");
+        arrow.className = "unit-arrow";
+        arrow.textContent = "⌄";
+
+        heading.append(headingText, arrow);
+        details.appendChild(heading);
+
+        const courseList = document.createElement("ul");
+        courseList.className = "unit-course-list";
 
         unit.courses.forEach(function (topic) {
           courseNumber++;
@@ -106,8 +121,12 @@
           badge.textContent = "Coming Soon";
 
           row.append(thumb, info, badge);
-          list.appendChild(row);
+          courseList.appendChild(row);
         });
+
+        details.appendChild(courseList);
+        section.appendChild(details);
+        list.appendChild(section);
       });
 
       fill.style.width = "0%";
@@ -117,7 +136,6 @@
 
       return;
     }
-
     let doneCount = 0;
     let next = null;
 
