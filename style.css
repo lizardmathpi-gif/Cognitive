@@ -1883,6 +1883,33 @@ html[data-text="large"] { font-size: 18px; }
 
 /* ---------- Cognitive dark theme ---------- */
 
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #242629;
+  --surface: #303236;
+  --surface-alt: #383A3F;
+  --surface-raised: #42444A;
+
+  --border: #4B4D53;
+  --border-strong: #68635D;
+
+  --text: #D4D3C6;
+  --muted: #AEACA6;
+  --text-inverse: #242629;
+
+  --navy: #A7B4C2;
+  --blue: #A7B4C2;
+  --blue-dark: #8799AA;
+  --blue-soft: #424B55;
+
+  --hover: #42444A;
+  --focus: #A7B4C2;
+  --success: #91AD9A;
+  --warning: #D6B77A;
+  --danger: #C98282;
+}
+
 /* ---------- Cognitive accent colors ---------- */
 
 /* Light theme accents */
