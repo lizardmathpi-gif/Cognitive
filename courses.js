@@ -144,11 +144,10 @@
 }
 
   science.forEach(function (course) {
-    window.COURSES.push(Object.assign({}, course, {
-      subject: "science",
-      topics: course.topics.map(function (name) {
-        return { id: slug(name), name: name };
-      })
-    }));
-  });
-})();
+  window.COURSES.push(Object.assign({}, course, {
+    subject: "science",
+    topics: (course.topics || []).map(function (name) {
+      return { id: slug(name), name: name };
+    })
+  }));
+});
