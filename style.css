@@ -1909,34 +1909,55 @@ html[data-theme="dark"] {
 
 html[data-theme="dark"] .avatar:not([data-bg]),
 html[data-theme="dark"] .swatch:not([data-bg]) {
-  background: #2c3d68;
+  background: var(--surface-raised);
 }
 
-html[data-theme="dark"] .progress { background: #2b3a57; }
-html[data-theme="dark"] .badge { background: #26324d; }
-html[data-theme="dark"] .badge.done { background: #173a2a; color: #7fe0a8; }
-html[data-theme="dark"] .badge.working { background: #3d3213; color: #f2c14e; }
-html[data-theme="dark"] .cal-study { background: #173a2a; color: #7fe0a8; }
-html[data-theme="dark"] .calendar-day.future { color: #6b7c99; }
+html[data-theme="dark"] .progress {
+  background: var(--surface-alt);
+}
+
+html[data-theme="dark"] .badge {
+  background: var(--surface-alt);
+}
+
+html[data-theme="dark"] .badge.done,
+html[data-theme="dark"] .cal-study {
+  background: #26372e;
+  color: #b5d0bc;
+}
+
+html[data-theme="dark"] .badge.working {
+  background: #3b3427;
+  color: var(--warning);
+}
+
+html[data-theme="dark"] .calendar-day.future {
+  color: var(--muted);
+}
 
 html[data-theme="dark"] .option.correct {
-  background: #173a2a;
-  border-color: #2e8b57;
-  color: #b8f0cf;
+  background: #26372e;
+  border-color: #52745e;
+  color: #b5d0bc;
 }
 
 html[data-theme="dark"] .option.wrong {
-  background: #3d1d22;
-  border-color: #d94b4b;
-  color: #ffc2c2;
+  background: #3b292b;
+  border-color: #80575b;
+  color: #d7b4b4;
 }
 
-html[data-theme="dark"] .feedback.good { color: #7fe0a8; }
-html[data-theme="dark"] .feedback.bad { color: #ff9a9a; }
+html[data-theme="dark"] .feedback.good {
+  color: var(--success);
+}
+
+html[data-theme="dark"] .feedback.bad {
+  color: var(--danger);
+}
 
 html[data-theme="dark"] .buy.secondary.danger {
-  color: #ff8a80;
-  border-color: #ff8a80;
+  color: var(--danger);
+  border-color: var(--danger);
 }
 
 html[data-theme="dark"] .shop-item.rare { box-shadow: 0 0 0 3px rgba(106, 167, 232, 0.25); }
