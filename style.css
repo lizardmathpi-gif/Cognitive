@@ -651,6 +651,24 @@ main {
   border-radius: 0.9rem;
   overflow: hidden;
 }
+.unit-heading {
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.unit-heading:first-child {
+  border-top: none;
+}
+
+.unit-heading h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.5;
+}
 
 .topic-row {
   display: flex;
