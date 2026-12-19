@@ -1953,7 +1953,7 @@ html[data-theme="dark"] .cal-event {
   border-color: var(--surface);
 }
 
-/* ---------- Accent colors ---------- */
+/* ---------- Reduce motion ---------- */
 html[data-accent="green"] {
   --navy: #1f6b4a;
   --blue: #2a8a5f;
