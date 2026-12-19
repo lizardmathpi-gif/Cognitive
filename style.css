@@ -1906,19 +1906,6 @@ html[data-theme="dark"] {
   --focus: #A7B4C2;
 }
 
-  color-scheme: dark;
-  --bg: #0f1726;
-  --surface: #172036;
-  --surface-alt: #1d2842;
-  --border: #2b3a57;
-  --text: #e8eef8;
-  --muted: #9fb0c8;
-  --navy: #3f78e0;
-  --blue: #4a82ea;
-  --blue-dark: #3a6fd8;
-  --hover: #223054;
-  --blue-soft: #1c2d52;
-}
 
 html[data-theme="dark"] .avatar:not([data-bg]),
 html[data-theme="dark"] .swatch:not([data-bg]) {
