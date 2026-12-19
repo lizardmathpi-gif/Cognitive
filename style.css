@@ -108,7 +108,7 @@ main {
 
 .nav-link.active {
   background: var(--navy);
-  color: #ffffff;
+  color: var(--text-inverse);
 }
 
 .nav-link .icon {
