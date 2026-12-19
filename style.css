@@ -8,32 +8,32 @@
   --cognitive-black: #242629;
 
   /* Backgrounds */
-  --bg: #242629;
-  --surface: #303236;
-  --surface-alt: #383A3F;
-  --surface-raised: #42444A;
+  --bg: #F1F0EB;
+  --surface: #FAF9F5;
+  --surface-alt: #E8E7E1;
+  --surface-raised: #DAD9D2;
 
   /* Borders */
-  --border: #4B4D53;
-  --border-strong: #68635D;
+  --border: #D0CFC8;
+  --border-strong: #AEACA6;
 
   /* Typography */
-  --text: #D4D3C6;
-  --muted: #AEACA6;
+  --text: #303236;
+  --muted: #68635D;
   --text-inverse: #242629;
 
   /* Accents */
-  --navy: #A7B4C2;
-  --blue: #A7B4C2;
-  --blue-dark: #8799AA;
-  --blue-soft: #424B55;
+  --navy: #68798A;
+  --blue: #68798A;
+  --blue-dark: #526476;
+  --blue-soft: #E3E8EC;
 
   /* Interaction */
-  --hover: #42444A;
-  --focus: #A7B4C2;
-  --success: #91AD9A;
-  --warning: #D6B77A;
-  --danger: #C98282;
+  --hover: #E1E0DA;
+  --focus: #68798A;
+  --success: #47765A;
+  --warning: #96702E;
+  --danger: #A94F4F;
 }
 /* ---------- Page basics ---------- */
 body {
