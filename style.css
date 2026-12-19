@@ -701,7 +701,7 @@ main {
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background: var(--background);
+  background: var(--surface-alt);
   font-size: 1.25rem;
   transition: transform 0.2s ease;
 }
