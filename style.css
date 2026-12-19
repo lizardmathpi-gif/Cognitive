@@ -651,25 +651,66 @@ main {
   border-radius: 0.9rem;
   overflow: hidden;
 }
-.unit-heading {
-  padding: 1rem 1.1rem;
-  background: var(--surface);
-  border-top: 1px solid var(--border);
+.unit-section {
   list-style: none;
+  border-top: 1px solid var(--border);
 }
 
-.unit-heading:first-child {
+.unit-section:first-child {
   border-top: none;
 }
 
-.unit-heading h2 {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
+.unit-details {
+  width: 100%;
+}
+
+.unit-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.2rem;
+  cursor: pointer;
+  list-style: none;
+  background: var(--surface);
   color: var(--text);
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.unit-summary::-webkit-details-marker {
+  display: none;
+}
+
+.unit-summary:hover {
+  background: var(--surface-hover, var(--surface));
+}
+
+.unit-title {
+  font-size: 0.95rem;
   line-height: 1.5;
 }
 
+.unit-arrow {
+  flex-shrink: 0;
+  font-size: 1.3rem;
+  transition: transform 0.2s ease;
+}
+
+.unit-details[open] .unit-arrow {
+  transform: rotate(180deg);
+}
+
+.unit-course-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+}
+
+.unit-course-list .topic-row {
+  padding-left: 1.5rem;
+}
 .topic-row {
   display: flex;
   align-items: center;
