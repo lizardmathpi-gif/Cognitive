@@ -179,11 +179,12 @@
     topics: ["The Water and Carbon Cycles", "Climate and Climate Change", "Natural Resources and Human Impact"]
   }
   ];
-  science.forEach(function (course) {
-  window.COURSES.push(Object.assign({}, course, {
-    subject: "science",
-    topics: (course.topics || []).map(function (name) {
-      return { id: slug(name), name: name };
-    })
-  }));
-});
+    science.forEach(function (course) {
+    window.COURSES.push(Object.assign({}, course, {
+      subject: "science",
+      topics: (course.topics || []).map(function (name) {
+        return { id: slug(name), name: name };
+      })
+    }));
+  });
+})();
