@@ -1904,8 +1904,10 @@ html[data-theme="dark"] {
 
   --hover: #42444A;
   --focus: #A7B4C2;
+  --success: #91AD9A;
+  --warning: #D6B77A;
+  --danger: #C98282;
 }
-
 
 html[data-theme="dark"] .avatar:not([data-bg]),
 html[data-theme="dark"] .swatch:not([data-bg]) {
