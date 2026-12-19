@@ -64,7 +64,60 @@
       backLink.textContent = isScience ? "← Science" : "← Math";
     }
 
-    list.innerHTML = "";
+        list.innerHTML = "";
+
+    // Render courses grouped into units (used by 6th Grade Science).
+    if (Array.isArray(course.units)) {
+      let courseNumber = 0;
+
+      course.units.forEach(function (unit) {
+        const heading = document.createElement("li");
+        heading.className = "unit-heading";
+
+        const headingText = document.createElement("h2");
+        headingText.textContent = unit.name;
+
+        heading.appendChild(headingText);
+        list.appendChild(heading);
+
+        unit.courses.forEach(function (topic) {
+          courseNumber++;
+
+          const row = document.createElement("li");
+          row.className = "topic-row";
+
+          const thumb = document.createElement("div");
+          thumb.className = "topic-thumb";
+          thumb.textContent = courseNumber;
+
+          const info = document.createElement("div");
+          info.className = "topic-info";
+
+          const name = document.createElement("strong");
+          name.textContent = topic.name;
+
+          const status = document.createElement("small");
+          status.textContent = "This course will be available shortly.";
+
+          info.append(name, status);
+
+          const badge = document.createElement("span");
+          badge.className = "badge";
+          badge.textContent = "Coming Soon";
+
+          row.append(thumb, info, badge);
+          list.appendChild(row);
+        });
+      });
+
+      fill.style.width = "0%";
+      percentEl.textContent = "0%";
+      bar.setAttribute("aria-valuenow", "0");
+      nextUp.textContent = "Courses will be available shortly.";
+
+      return;
+    }
+
     let doneCount = 0;
     let next = null;
 
