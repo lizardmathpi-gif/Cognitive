@@ -1,5 +1,40 @@
-/* ---------- Colors in one place ---------- */
+:root {
+  /* Cognitive — Core palette */
+  --cognitive-slate: #A7B4C2;
+  --cognitive-stone: #AEACA6;
+  --cognitive-light: #D4D3C6;
+  --cognitive-charcoal: #595C64;
+  --cognitive-warm-charcoal: #68635D;
+  --cognitive-black: #242629;
 
+  /* Backgrounds */
+  --bg: #242629;
+  --surface: #303236;
+  --surface-alt: #383A3F;
+  --surface-raised: #42444A;
+
+  /* Borders */
+  --border: #4B4D53;
+  --border-strong: #68635D;
+
+  /* Typography */
+  --text: #D4D3C6;
+  --muted: #AEACA6;
+  --text-inverse: #242629;
+
+  /* Accents */
+  --navy: #A7B4C2;
+  --blue: #A7B4C2;
+  --blue-dark: #8799AA;
+  --blue-soft: #424B55;
+
+  /* Interaction */
+  --hover: #42444A;
+  --focus: #A7B4C2;
+  --success: #91AD9A;
+  --warning: #D6B77A;
+  --danger: #C98282;
+}
 /* ---------- Page basics ---------- */
 body {
   margin: 0;
