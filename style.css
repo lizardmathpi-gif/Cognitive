@@ -1953,48 +1953,6 @@ html[data-theme="dark"] .cal-event {
   border-color: var(--surface);
 }
 
-/* ---------- Reduce motion ---------- */
-html[data-accent="green"] {
-  --navy: #1f6b4a;
-  --blue: #2a8a5f;
-  --blue-dark: #206c4a;
-  --blue-soft: #e2f4ea;
-}
-
-html[data-accent="purple"] {
-  --navy: #5b3ea8;
-  --blue: #7a57d1;
-  --blue-dark: #6143b3;
-  --blue-soft: #eee8fb;
-}
-
-html[data-accent="orange"] {
-  --navy: #a14d0e;
-  --blue: #d9701a;
-  --blue-dark: #b85c14;
-  --blue-soft: #fdeede;
-}
-
-html[data-theme="dark"][data-accent="green"] {
-  --navy: #2a8a5f;
-  --blue: #33a070;
-  --blue-dark: #2a8a5f;
-  --blue-soft: #17382b;
-}
-
-html[data-theme="dark"][data-accent="purple"] {
-  --navy: #7253d0;
-  --blue: #8461e0;
-  --blue-dark: #6f4fcc;
-  --blue-soft: #2a2150;
-}
-
-html[data-theme="dark"][data-accent="orange"] {
-  --navy: #c2650f;
-  --blue: #d9701a;
-  --blue-dark: #b85c14;
-  --blue-soft: #3a2713;
-}
 
 /* ---------- Reduce motion ---------- */
 html[data-motion="reduce"] *,
