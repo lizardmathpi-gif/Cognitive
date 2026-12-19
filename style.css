@@ -646,18 +646,20 @@ main {
   list-style: none;
   margin: 0;
   padding: 0;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 0.9rem;
-  overflow: hidden;
-}
-.unit-section {
-  list-style: none;
-  border-top: 1px solid var(--border);
+  background: transparent;
+  border: none;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.unit-section:first-child {
-  border-top: none;
+.unit-section {
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
 }
 
 .unit-details {
@@ -668,13 +670,14 @@ main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1.1rem 1.2rem;
+  gap: 20px;
+  min-height: 76px;
+  padding: 22px 24px;
   cursor: pointer;
   list-style: none;
   background: var(--surface);
   color: var(--text);
-  font-weight: 700;
+  font-weight: 650;
   transition: background 0.2s ease;
 }
 
@@ -687,13 +690,19 @@ main {
 }
 
 .unit-title {
-  font-size: 0.95rem;
-  line-height: 1.5;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 .unit-arrow {
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
-  font-size: 1.3rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--background);
+  font-size: 1.25rem;
   transition: transform 0.2s ease;
 }
 
@@ -704,12 +713,13 @@ main {
 .unit-course-list {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 4px 0 10px;
   background: var(--surface);
+  border-top: 1px solid var(--border);
 }
 
 .unit-course-list .topic-row {
-  padding-left: 1.5rem;
+  padding: 14px 24px;
 }
 .topic-row {
   display: flex;
