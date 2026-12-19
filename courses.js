@@ -59,28 +59,89 @@
   }
 
   const science = [
-    { id: "6th-science", name: "6th Grade Science",
-      blurb: "Earth's structure, cells, and energy.",
-      topics: ["Plate Tectonics and Earth Structure", "Cells and Their Functions", "Energy and Heat Transfer"] },
-    { id: "7th-science", name: "7th Grade Science",
-      blurb: "Ecosystems, atoms, and how traits are passed down.",
-      topics: ["Ecosystems and Food Webs", "Atoms, Elements, and the Periodic Table", "Heredity and Genetics"] },
-    { id: "8th-science", name: "8th Grade Science",
-      blurb: "Forces, waves, and the Earth-Sun-Moon system.",
-      topics: ["Forces and Motion", "Waves, Light, and Sound", "Earth, Sun, and Moon Systems"] },
-    { id: "biology", name: "Biology",
-      blurb: "Cells, DNA, and the evolution of life.",
-      topics: ["Cells and Cellular Energy", "DNA, Genes, and Protein Synthesis", "Evolution and Natural Selection"] },
-    { id: "chemistry", name: "Chemistry",
-      blurb: "Atoms, bonds, reactions, and the mole.",
-      topics: ["Atomic Structure and Periodic Trends", "Chemical Bonds and Reactions", "Moles and Stoichiometry"] },
-    { id: "physics", name: "Physics",
-      blurb: "Motion, forces, energy, and circuits.",
-      topics: ["Describing Motion", "Forces, Work, and Energy", "Electricity and Circuits"] },
-    { id: "earth-science", name: "Earth and Environmental Science",
-      blurb: "Earth's cycles, climate, and human impact.",
-      topics: ["The Water and Carbon Cycles", "Climate and Climate Change", "Natural Resources and Human Impact"] }
-  ];
+    
+{
+  id: "6th-science",
+  name: "6th Grade Science",
+  blurb: "Explore matter, energy, life, Earth's systems, and the universe.",
+  subject: "science",
+  units: [
+    {
+      id: "matter-and-its-interactions",
+      name: "Unit 1: MATTER AND ITS INTERACTIONS",
+      courses: [
+        { id: "atoms-and-elements", name: "PS.6.1.1 Atoms and Elements" },
+        { id: "particle-motion-and-states-of-matter", name: "PS.6.1.2 Particle Motion and States of Matter" },
+        { id: "physical-properties-of-matter", name: "PS.6.1.3 Physical Properties of Matter" }
+      ]
+    },
+    {
+      id: "energy",
+      name: "Unit 2: ENERGY",
+      courses: [
+        { id: "heat-transfer", name: "PS.6.2.1 Heat Transfer" },
+        { id: "thermal-expansion-and-contraction", name: "PS.6.2.2 Thermal Expansion and Contraction" },
+        { id: "insulation", name: "PS.6.2.3 Insulation" },
+        { id: "conductors-and-insulators", name: "PS.6.2.4 Conductors and Insulators" },
+        { id: "electrical-circuits", name: "PS.6.2.5 Electrical Circuits" }
+      ]
+    },
+    {
+      id: "waves-and-information-transfer",
+      name: "Unit 3: WAVES AND THEIR APPLICATIONS IN TECHNOLOGIES FOR INFORMATION TRANSFER",
+      courses: [
+        { id: "wave-properties", name: "PS.6.3.1 Wave Properties" },
+        { id: "electromagnetic-spectrum-and-sight", name: "PS.6.3.2 Electromagnetic Spectrum and Sight" },
+        { id: "sound-and-hearing", name: "PS.6.3.3 Sound and Hearing" },
+        { id: "wave-interactions", name: "PS.6.3.4 Wave Interactions" }
+      ]
+    },
+    {
+      id: "molecules-to-organisms",
+      name: "Unit 4: FROM MOLECULES TO ORGANISMS – STRUCTURES AND PROCESSES",
+      courses: [
+        { id: "plant-processes", name: "LS.6.1.1 Plant Processes" },
+        { id: "vascular-and-nonvascular-plants", name: "LS.6.1.2 Vascular and Nonvascular Plants" },
+        { id: "plant-adaptations-and-reproduction", name: "LS.6.1.3 Plant Adaptations and Reproduction" }
+      ]
+    },
+    {
+      id: "ecosystems",
+      name: "Unit 5: ECOSYSTEMS – INTERACTIONS, ENERGY, AND DYNAMICS",
+      courses: [
+        { id: "energy-flow-in-ecosystems", name: "LS.6.2.1 Energy Flow in Ecosystems" },
+        { id: "biotic-and-abiotic-factors", name: "LS.6.2.2 Biotic and Abiotic Factors" }
+      ]
+    },
+    {
+      id: "earths-place-in-the-universe",
+      name: "Unit 6: EARTH’S PLACE IN THE UNIVERSE",
+      courses: [
+        { id: "sun-earth-moon-system", name: "ESS.6.1.1 Sun-Earth-Moon System" },
+        { id: "comparing-the-planets", name: "ESS.6.1.2 Comparing the Planets" },
+        { id: "gravity-and-the-solar-system", name: "ESS.6.1.3 Gravity and the Solar System" },
+        { id: "scale-of-the-universe", name: "ESS.6.1.4 Scale of the Universe" }
+      ]
+    },
+    {
+      id: "earths-systems",
+      name: "Unit 7: EARTH’S SYSTEMS",
+      courses: [
+        { id: "earths-layers", name: "ESS.6.2.1 Earth’s Layers" },
+        { id: "plate-tectonics", name: "ESS.6.2.2 Plate Tectonics" },
+        { id: "rock-cycle-and-soil-formation", name: "ESS.6.2.3 Rock Cycle and Soil Formation" }
+      ]
+    },
+    {
+      id: "earth-and-human-activity",
+      name: "Unit 8: EARTH AND HUMAN ACTIVITY",
+      courses: [
+        { id: "soil-conservation-and-environmental-health", name: "ESS.6.3.1 Soil Conservation and Environmental Health" },
+        { id: "sustainable-and-unsustainable-land-use", name: "ESS.6.3.2 Sustainable and Unsustainable Land Use" }
+      ]
+    }
+  ]
+}
 
   science.forEach(function (course) {
     window.COURSES.push(Object.assign({}, course, {
