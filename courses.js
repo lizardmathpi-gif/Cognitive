@@ -141,8 +141,44 @@
       ]
     }
   ]
-}
-
+  },
+  {
+    id: "7th-science",
+    name: "7th Grade Science",
+    blurb: "Ecosystems, atoms, and how traits are passed down.",
+    topics: ["Ecosystems and Food Webs", "Atoms, Elements, and the Periodic Table", "Heredity and Genetics"]
+  },
+  {
+    id: "8th-science",
+    name: "8th Grade Science",
+    blurb: "Forces, waves, and the Earth-Sun-Moon system.",
+    topics: ["Forces and Motion", "Waves, Light, and Sound", "Earth, Sun, and Moon Systems"]
+  },
+  {
+    id: "biology",
+    name: "Biology",
+    blurb: "Cells, DNA, and the evolution of life.",
+    topics: ["Cells and Cellular Energy", "DNA, Genes, and Protein Synthesis", "Evolution and Natural Selection"]
+  },
+  {
+    id: "chemistry",
+    name: "Chemistry",
+    blurb: "Atoms, bonds, reactions, and the mole.",
+    topics: ["Atomic Structure and Periodic Trends", "Chemical Bonds and Reactions", "Moles and Stoichiometry"]
+  },
+  {
+    id: "physics",
+    name: "Physics",
+    blurb: "Motion, forces, energy, and circuits.",
+    topics: ["Describing Motion", "Forces, Work, and Energy", "Electricity and Circuits"]
+  },
+  {
+    id: "earth-science",
+    name: "Earth and Environmental Science",
+    blurb: "Earth's cycles, climate, and human impact.",
+    topics: ["The Water and Carbon Cycles", "Climate and Climate Change", "Natural Resources and Human Impact"]
+  }
+  ];
   science.forEach(function (course) {
   window.COURSES.push(Object.assign({}, course, {
     subject: "science",
