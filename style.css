@@ -2023,13 +2023,12 @@ html[data-accent="orange"] {
 
 /* Dark theme accents */
 html[data-theme="dark"][data-accent="blue"] {
-  --navy: #8DC0D8;
-  --blue: #8DC0D8;
-  --blue-dark: #337AAD;
-  --blue-soft: #184A85;
-  --focus: #8DC0D8;
+  --navy: #60A5FA;
+  --blue: #60A5FA;
+  --blue-dark: #3B82F6;
+  --blue-soft: #1D2B40;
+  --focus: #60A5FA;
 }
-
 html[data-theme="dark"][data-accent="green"] {
   --navy: #A4B9A9;
   --blue: #A4B9A9;
