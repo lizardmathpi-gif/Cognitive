@@ -1957,30 +1957,35 @@ html[data-text="large"] { font-size: 18px; }
 html[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #021027;
-  --surface: #0F2D51;
-  --surface-alt: #143C6D;
-  --surface-raised: #184A85;
+  /* Backgrounds */
+  --bg: #141418;
+  --surface: #1D1E24;
+  --surface-alt: #0E0E11;
+  --surface-raised: #262830;
+  --surface-hover: #262830;
 
-  --border: #337AAD;
-  --border-strong: #557483;
+  /* Borders */
+  --border: #2F313B;
+  --border-strong: #3B3D48;
 
-  --text: #FBFDFE;
-  --muted: #8DC0D8;
-  --text-inverse: #021027;
+  /* Typography */
+  --text: #F1F5F9;
+  --muted: #A1A1AA;
+  --text-inverse: #141418;
 
-  --navy: #8DC0D8;
-  --blue: #337AAD;
-  --blue-dark: #143C6D;
-  --blue-soft: #0F2D51;
+  /* Accents */
+  --navy: #60A5FA;
+  --blue: #60A5FA;
+  --blue-dark: #3B82F6;
+  --blue-soft: #1D2B40;
 
-  --hover: #184A85;
-  --focus: #8DC0D8;
+  /* Interaction */
+  --hover: #262830;
+  --focus: #60A5FA;
   --success: #91AD9A;
   --warning: #D6B77A;
   --danger: #C98282;
 }
-
 /* ---------- Cognitive accent colors ---------- */
 
 /* Light theme accents */
