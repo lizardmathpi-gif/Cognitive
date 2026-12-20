@@ -1,6 +1,7 @@
 (function () {
   const auth = window.Auth;
   const supabase = window.supabaseClient;
+  const enrollmentStat = document.querySelector("#stat-enrollment");
 
   async function initializeAdmin() {
     await auth.ready;
@@ -11,6 +12,22 @@
       window.location.replace("index.html");
       return;
     }
+    async function loadRegisteredAccounts() {
+  const { data, error } = await supabase.rpc(
+    "admin_registered_account_count"
+  );
+
+  if (error) {
+    console.error("Could not load registered accounts:", error);
+    enrollmentStat.textContent = "—";
+    return;
+  }
+
+  enrollmentStat.textContent = Number(data ?? 0).toLocaleString();
+}
+
+await loadRegisteredAccounts();
+window.setInterval(loadRegisteredAccounts, 60000);
 
     const el = {
       search: document.querySelector("#student-search"),
