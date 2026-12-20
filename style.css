@@ -1957,25 +1957,25 @@ html[data-text="large"] { font-size: 18px; }
 html[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #242629;
-  --surface: #303236;
-  --surface-alt: #383A3F;
-  --surface-raised: #42444A;
+  --bg: #253145;
+  --surface: #184A85;
+  --surface-alt: #1C569B;
+  --surface-raised: #337AAD;
 
-  --border: #4B4D53;
-  --border-strong: #68635D;
+  --border: #557483;
+  --border-strong: #8DC0D8;
 
-  --text: #D4D3C6;
-  --muted: #AEACA6;
-  --text-inverse: #242629;
+  --text: #FBFDFE;
+  --muted: #8DC0D8;
+  --text-inverse: #253145;
 
-  --navy: #A7B4C2;
-  --blue: #A7B4C2;
-  --blue-dark: #8799AA;
-  --blue-soft: #424B55;
+  --navy: #8DC0D8;
+  --blue: #8DC0D8;
+  --blue-dark: #337AAD;
+  --blue-soft: #184A85;
 
-  --hover: #42444A;
-  --focus: #A7B4C2;
+  --hover: #337AAD;
+  --focus: #8DC0D8;
   --success: #91AD9A;
   --warning: #D6B77A;
   --danger: #C98282;
