@@ -1990,11 +1990,11 @@ html[data-theme="dark"] {
 
 /* Light theme accents */
 html[data-accent="blue"] {
-  --navy: #1C569B;
-  --blue: #1C569B;
-  --blue-dark: #184A85;
-  --blue-soft: #F0F7F9;
-  --focus: #337AAD;
+  --navy: #2563EB;
+  --blue: #60A5FA;
+  --blue-dark: #2563EB;
+  --blue-soft: #EFF6FF;
+  --focus: #2563EB;
 }
 
 html[data-accent="green"] {
