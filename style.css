@@ -1,36 +1,38 @@
 :root {
   /* Cognitive — Core palette */
-  --cognitive-slate: #A7B4C2;
-  --cognitive-stone: #AEACA6;
-  --cognitive-light: #D4D3C6;
-  --cognitive-charcoal: #595C64;
-  --cognitive-warm-charcoal: #68635D;
-  --cognitive-black: #242629;
+  --cognitive-slate: #253145;
+  --cognitive-blue: #1C569B;
+  --cognitive-deep-blue: #184A85;
+  --cognitive-medium-blue: #337AAD;
+  --cognitive-muted-blue: #557483;
+  --cognitive-light-blue: #8DC0D8;
+  --cognitive-white: #FBFDFE;
+  --cognitive-pale: #F0F7F9;
 
   /* Backgrounds */
-  --bg: #F1F0EB;
-  --surface: #FAF9F5;
-  --surface-alt: #E8E7E1;
-  --surface-raised: #DAD9D2;
+  --bg: #FBFDFE;
+  --surface: #FFFFFF;
+  --surface-alt: #F0F7F9;
+  --surface-raised: #8DC0D8;
 
   /* Borders */
-  --border: #D0CFC8;
-  --border-strong: #AEACA6;
+  --border: #D5E3EA;
+  --border-strong: #557483;
 
   /* Typography */
-  --text: #303236;
-  --muted: #68635D;
-  --text-inverse: #242629;
+  --text: #253145;
+  --muted: #557483;
+  --text-inverse: #FBFDFE;
 
   /* Accents */
-  --navy: #68798A;
-  --blue: #68798A;
-  --blue-dark: #526476;
-  --blue-soft: #E3E8EC;
+  --navy: #1C569B;
+  --blue: #1C569B;
+  --blue-dark: #184A85;
+  --blue-soft: #F0F7F9;
 
   /* Interaction */
-  --hover: #E1E0DA;
-  --focus: #68798A;
+  --hover: #E3F0F5;
+  --focus: #337AAD;
   --success: #47765A;
   --warning: #96702E;
   --danger: #A94F4F;
