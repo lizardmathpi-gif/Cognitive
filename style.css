@@ -1985,11 +1985,11 @@ html[data-theme="dark"] {
 
 /* Light theme accents */
 html[data-accent="blue"] {
-  --navy: #68798A;
-  --blue: #68798A;
-  --blue-dark: #526476;
-  --blue-soft: #E3E8EC;
-  --focus: #68798A;
+  --navy: #1C569B;
+  --blue: #1C569B;
+  --blue-dark: #184A85;
+  --blue-soft: #F0F7F9;
+  --focus: #337AAD;
 }
 
 html[data-accent="green"] {
@@ -2018,11 +2018,11 @@ html[data-accent="orange"] {
 
 /* Dark theme accents */
 html[data-theme="dark"][data-accent="blue"] {
-  --navy: #A7B4C2;
-  --blue: #A7B4C2;
-  --blue-dark: #8799AA;
-  --blue-soft: #424B55;
-  --focus: #A7B4C2;
+  --navy: #8DC0D8;
+  --blue: #8DC0D8;
+  --blue-dark: #337AAD;
+  --blue-soft: #184A85;
+  --focus: #8DC0D8;
 }
 
 html[data-theme="dark"][data-accent="green"] {
