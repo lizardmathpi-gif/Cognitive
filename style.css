@@ -1,8 +1,8 @@
 :root {
   /* Cognitive — Core palette */
-  --cognitive-slate: #253145;
-  --cognitive-blue: #1C569B;
-  --cognitive-deep-blue: #184A85;
+  --cognitive-slate: #021027;
+  --cognitive-blue: #143C6D;
+  --cognitive-deep-blue: #0F2D51;
   --cognitive-medium-blue: #337AAD;
   --cognitive-muted-blue: #557483;
   --cognitive-light-blue: #8DC0D8;
@@ -13,21 +13,21 @@
   --bg: #FBFDFE;
   --surface: #FFFFFF;
   --surface-alt: #F0F7F9;
-  --surface-raised: #8DC0D8;
+  --surface-raised: #E3F0F5;
 
   /* Borders */
   --border: #D5E3EA;
   --border-strong: #557483;
 
   /* Typography */
-  --text: #253145;
-  --muted: #557483;
+  --text: #021027;
+  --muted: #0F2D51;
   --text-inverse: #FBFDFE;
 
   /* Accents */
-  --navy: #1C569B;
-  --blue: #1C569B;
-  --blue-dark: #184A85;
+  --navy: #143C6D;
+  --blue: #143C6D;
+  --blue-dark: #0F2D51;
   --blue-soft: #F0F7F9;
 
   /* Interaction */
